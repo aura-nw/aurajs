@@ -81,7 +81,7 @@ import * as _m0 from "protobufjs/minimal";
  *     }
  */
 export interface Any {
-    $typeUrl?: "/google.protobuf.Any";
+    $typeUrl?: "/google.protobuf.Any" | string;
     /**
      * A URL/resource name that uniquely identifies the type of the serialized
      * protocol buffer message. This string must contain at least
@@ -320,7 +320,7 @@ export interface AnyAminoMsg {
  *     }
  */
 export interface AnySDKType {
-    $typeUrl?: "/google.protobuf.Any";
+    $typeUrl?: "/google.protobuf.Any" | string;
     type_url: string;
     value: Uint8Array;
 }

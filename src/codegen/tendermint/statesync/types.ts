@@ -396,9 +396,9 @@ export const SnapshotsResponse = {
   },
   toAmino(message: SnapshotsResponse): SnapshotsResponseAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.format = message.format;
-    obj.chunks = message.chunks;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.format = message.format === 0 ? undefined : message.format;
+    obj.chunks = message.chunks === 0 ? undefined : message.chunks;
     obj.hash = message.hash ? base64FromBytes(message.hash) : undefined;
     obj.metadata = message.metadata ? base64FromBytes(message.metadata) : undefined;
     return obj;
@@ -499,9 +499,9 @@ export const ChunkRequest = {
   },
   toAmino(message: ChunkRequest): ChunkRequestAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.format = message.format;
-    obj.index = message.index;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.format = message.format === 0 ? undefined : message.format;
+    obj.index = message.index === 0 ? undefined : message.index;
     return obj;
   },
   fromAminoMsg(object: ChunkRequestAminoMsg): ChunkRequest {
@@ -626,11 +626,11 @@ export const ChunkResponse = {
   },
   toAmino(message: ChunkResponse): ChunkResponseAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.format = message.format;
-    obj.index = message.index;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.format = message.format === 0 ? undefined : message.format;
+    obj.index = message.index === 0 ? undefined : message.index;
     obj.chunk = message.chunk ? base64FromBytes(message.chunk) : undefined;
-    obj.missing = message.missing;
+    obj.missing = message.missing === false ? undefined : message.missing;
     return obj;
   },
   fromAminoMsg(object: ChunkResponseAminoMsg): ChunkResponse {

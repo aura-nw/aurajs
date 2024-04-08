@@ -250,31 +250,31 @@ export const Module = {
   },
   toAmino(message: Module): ModuleAmino {
     const obj: any = {};
-    obj.app_name = message.appName;
+    obj.app_name = message.appName === "" ? undefined : message.appName;
     if (message.beginBlockers) {
       obj.begin_blockers = message.beginBlockers.map(e => e);
     } else {
-      obj.begin_blockers = [];
+      obj.begin_blockers = message.beginBlockers;
     }
     if (message.endBlockers) {
       obj.end_blockers = message.endBlockers.map(e => e);
     } else {
-      obj.end_blockers = [];
+      obj.end_blockers = message.endBlockers;
     }
     if (message.initGenesis) {
       obj.init_genesis = message.initGenesis.map(e => e);
     } else {
-      obj.init_genesis = [];
+      obj.init_genesis = message.initGenesis;
     }
     if (message.exportGenesis) {
       obj.export_genesis = message.exportGenesis.map(e => e);
     } else {
-      obj.export_genesis = [];
+      obj.export_genesis = message.exportGenesis;
     }
     if (message.overrideStoreKeys) {
       obj.override_store_keys = message.overrideStoreKeys.map(e => e ? StoreKeyConfig.toAmino(e) : undefined);
     } else {
-      obj.override_store_keys = [];
+      obj.override_store_keys = message.overrideStoreKeys;
     }
     return obj;
   },
@@ -367,8 +367,8 @@ export const StoreKeyConfig = {
   },
   toAmino(message: StoreKeyConfig): StoreKeyConfigAmino {
     const obj: any = {};
-    obj.module_name = message.moduleName;
-    obj.kv_store_key = message.kvStoreKey;
+    obj.module_name = message.moduleName === "" ? undefined : message.moduleName;
+    obj.kv_store_key = message.kvStoreKey === "" ? undefined : message.kvStoreKey;
     return obj;
   },
   fromAminoMsg(object: StoreKeyConfigAminoMsg): StoreKeyConfig {

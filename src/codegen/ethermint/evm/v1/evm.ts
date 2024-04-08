@@ -320,15 +320,15 @@ export interface LogAmino {
   /** data which is supplied by the contract, usually ABI-encoded */
   data?: string;
   /** block_number of the block in which the transaction was included */
-  block_number?: string;
+  block_number: string;
   /** tx_hash is the transaction hash */
-  tx_hash?: string;
+  tx_hash: string;
   /** tx_index of the transaction in the block */
-  tx_index?: string;
+  tx_index: string;
   /** block_hash of the block in which the transaction was included */
-  block_hash?: string;
+  block_hash: string;
   /** index of the log in the block */
-  index?: string;
+  index: string;
   /**
    * removed is true if this log was reverted due to a chain
    * reorganisation. You must pay attention to this field if you receive logs
@@ -436,7 +436,7 @@ export interface AccessTupleAmino {
   /** address is a hex formatted ethereum address */
   address?: string;
   /** storage_keys are hex formatted hashes of the storage keys */
-  storage_keys?: string[];
+  storage_keys: string[];
 }
 export interface AccessTupleAminoMsg {
   type: "/ethermint.evm.v1.AccessTuple";
@@ -491,9 +491,9 @@ export interface TraceConfigAmino {
   /** reexec defines the number of blocks the tracer is willing to go back */
   reexec?: string;
   /** disable_stack switches stack capture */
-  disable_stack?: boolean;
+  disable_stack: boolean;
   /** disable_storage switches storage capture */
-  disable_storage?: boolean;
+  disable_storage: boolean;
   /** debug can be used to print output during capture end */
   debug?: boolean;
   /** limit defines the maximum length of output, but zero means unlimited */
@@ -501,11 +501,11 @@ export interface TraceConfigAmino {
   /** overrides can be used to execute a trace using future fork rules */
   overrides?: ChainConfigAmino;
   /** enable_memory switches memory capture */
-  enable_memory?: boolean;
+  enable_memory: boolean;
   /** enable_return_data switches the capture of return data */
-  enable_return_data?: boolean;
+  enable_return_data: boolean;
   /** tracer_json_config configures the tracer using a JSON string */
-  tracer_json_config?: string;
+  tracer_json_config: string;
 }
 export interface TraceConfigAminoMsg {
   type: "/ethermint.evm.v1.TraceConfig";
@@ -685,25 +685,25 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.evm_denom = message.evmDenom;
-    obj.enable_create = message.enableCreate;
-    obj.enable_call = message.enableCall;
+    obj.evm_denom = message.evmDenom === "" ? undefined : message.evmDenom;
+    obj.enable_create = message.enableCreate === false ? undefined : message.enableCreate;
+    obj.enable_call = message.enableCall === false ? undefined : message.enableCall;
     if (message.extraEips) {
       obj.extra_eips = message.extraEips.map(e => e);
     } else {
-      obj.extra_eips = [];
+      obj.extra_eips = message.extraEips;
     }
     obj.chain_config = message.chainConfig ? ChainConfig.toAmino(message.chainConfig) : undefined;
-    obj.allow_unprotected_txs = message.allowUnprotectedTxs;
+    obj.allow_unprotected_txs = message.allowUnprotectedTxs === false ? undefined : message.allowUnprotectedTxs;
     if (message.activePrecompiles) {
       obj.active_precompiles = message.activePrecompiles.map(e => e);
     } else {
-      obj.active_precompiles = [];
+      obj.active_precompiles = message.activePrecompiles;
     }
     if (message.evmChannels) {
       obj.evm_channels = message.evmChannels.map(e => e);
     } else {
-      obj.evm_channels = [];
+      obj.evm_channels = message.evmChannels;
     }
     return obj;
   },
@@ -1011,25 +1011,25 @@ export const ChainConfig = {
   },
   toAmino(message: ChainConfig): ChainConfigAmino {
     const obj: any = {};
-    obj.homestead_block = message.homesteadBlock;
-    obj.dao_fork_block = message.daoForkBlock;
-    obj.dao_fork_support = message.daoForkSupport;
-    obj.eip150_block = message.eip150Block;
-    obj.eip150_hash = message.eip150Hash;
-    obj.eip155_block = message.eip155Block;
-    obj.eip158_block = message.eip158Block;
-    obj.byzantium_block = message.byzantiumBlock;
-    obj.constantinople_block = message.constantinopleBlock;
-    obj.petersburg_block = message.petersburgBlock;
-    obj.istanbul_block = message.istanbulBlock;
-    obj.muir_glacier_block = message.muirGlacierBlock;
-    obj.berlin_block = message.berlinBlock;
-    obj.london_block = message.londonBlock;
-    obj.arrow_glacier_block = message.arrowGlacierBlock;
-    obj.gray_glacier_block = message.grayGlacierBlock;
-    obj.merge_netsplit_block = message.mergeNetsplitBlock;
-    obj.shanghai_block = message.shanghaiBlock;
-    obj.cancun_block = message.cancunBlock;
+    obj.homestead_block = message.homesteadBlock === "" ? undefined : message.homesteadBlock;
+    obj.dao_fork_block = message.daoForkBlock === "" ? undefined : message.daoForkBlock;
+    obj.dao_fork_support = message.daoForkSupport === false ? undefined : message.daoForkSupport;
+    obj.eip150_block = message.eip150Block === "" ? undefined : message.eip150Block;
+    obj.eip150_hash = message.eip150Hash === "" ? undefined : message.eip150Hash;
+    obj.eip155_block = message.eip155Block === "" ? undefined : message.eip155Block;
+    obj.eip158_block = message.eip158Block === "" ? undefined : message.eip158Block;
+    obj.byzantium_block = message.byzantiumBlock === "" ? undefined : message.byzantiumBlock;
+    obj.constantinople_block = message.constantinopleBlock === "" ? undefined : message.constantinopleBlock;
+    obj.petersburg_block = message.petersburgBlock === "" ? undefined : message.petersburgBlock;
+    obj.istanbul_block = message.istanbulBlock === "" ? undefined : message.istanbulBlock;
+    obj.muir_glacier_block = message.muirGlacierBlock === "" ? undefined : message.muirGlacierBlock;
+    obj.berlin_block = message.berlinBlock === "" ? undefined : message.berlinBlock;
+    obj.london_block = message.londonBlock === "" ? undefined : message.londonBlock;
+    obj.arrow_glacier_block = message.arrowGlacierBlock === "" ? undefined : message.arrowGlacierBlock;
+    obj.gray_glacier_block = message.grayGlacierBlock === "" ? undefined : message.grayGlacierBlock;
+    obj.merge_netsplit_block = message.mergeNetsplitBlock === "" ? undefined : message.mergeNetsplitBlock;
+    obj.shanghai_block = message.shanghaiBlock === "" ? undefined : message.shanghaiBlock;
+    obj.cancun_block = message.cancunBlock === "" ? undefined : message.cancunBlock;
     return obj;
   },
   fromAminoMsg(object: ChainConfigAminoMsg): ChainConfig {
@@ -1115,8 +1115,8 @@ export const State = {
   },
   toAmino(message: State): StateAmino {
     const obj: any = {};
-    obj.key = message.key;
-    obj.value = message.value;
+    obj.key = message.key === "" ? undefined : message.key;
+    obj.value = message.value === "" ? undefined : message.value;
     return obj;
   },
   fromAminoMsg(object: StateAminoMsg): State {
@@ -1204,11 +1204,11 @@ export const TransactionLogs = {
   },
   toAmino(message: TransactionLogs): TransactionLogsAmino {
     const obj: any = {};
-    obj.hash = message.hash;
+    obj.hash = message.hash === "" ? undefined : message.hash;
     if (message.logs) {
       obj.logs = message.logs.map(e => e ? Log.toAmino(e) : undefined);
     } else {
-      obj.logs = [];
+      obj.logs = message.logs;
     }
     return obj;
   },
@@ -1388,19 +1388,19 @@ export const Log = {
   },
   toAmino(message: Log): LogAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     if (message.topics) {
       obj.topics = message.topics.map(e => e);
     } else {
-      obj.topics = [];
+      obj.topics = message.topics;
     }
     obj.data = message.data ? base64FromBytes(message.data) : undefined;
-    obj.block_number = message.blockNumber ? message.blockNumber.toString() : undefined;
-    obj.tx_hash = message.txHash;
-    obj.tx_index = message.txIndex ? message.txIndex.toString() : undefined;
-    obj.block_hash = message.blockHash;
-    obj.index = message.index ? message.index.toString() : undefined;
-    obj.removed = message.removed;
+    obj.block_number = message.blockNumber ? message.blockNumber.toString() : "0";
+    obj.tx_hash = message.txHash ?? "";
+    obj.tx_index = message.txIndex ? message.txIndex.toString() : "0";
+    obj.block_hash = message.blockHash ?? "";
+    obj.index = message.index ? message.index.toString() : "0";
+    obj.removed = message.removed === false ? undefined : message.removed;
     return obj;
   },
   fromAminoMsg(object: LogAminoMsg): Log {
@@ -1538,12 +1538,12 @@ export const TxResult = {
   },
   toAmino(message: TxResult): TxResultAmino {
     const obj: any = {};
-    obj.contract_address = message.contractAddress;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
     obj.bloom = message.bloom ? base64FromBytes(message.bloom) : undefined;
     obj.tx_logs = message.txLogs ? TransactionLogs.toAmino(message.txLogs) : undefined;
     obj.ret = message.ret ? base64FromBytes(message.ret) : undefined;
-    obj.reverted = message.reverted;
-    obj.gas_used = message.gasUsed ? message.gasUsed.toString() : undefined;
+    obj.reverted = message.reverted === false ? undefined : message.reverted;
+    obj.gas_used = !message.gasUsed.isZero() ? message.gasUsed.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: TxResultAminoMsg): TxResult {
@@ -1631,11 +1631,11 @@ export const AccessTuple = {
   },
   toAmino(message: AccessTuple): AccessTupleAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     if (message.storageKeys) {
       obj.storage_keys = message.storageKeys.map(e => e);
     } else {
-      obj.storage_keys = [];
+      obj.storage_keys = message.storageKeys;
     }
     return obj;
   },
@@ -1839,17 +1839,17 @@ export const TraceConfig = {
   },
   toAmino(message: TraceConfig): TraceConfigAmino {
     const obj: any = {};
-    obj.tracer = message.tracer;
-    obj.timeout = message.timeout;
-    obj.reexec = message.reexec ? message.reexec.toString() : undefined;
-    obj.disable_stack = message.disableStack;
-    obj.disable_storage = message.disableStorage;
-    obj.debug = message.debug;
-    obj.limit = message.limit;
+    obj.tracer = message.tracer === "" ? undefined : message.tracer;
+    obj.timeout = message.timeout === "" ? undefined : message.timeout;
+    obj.reexec = !message.reexec.isZero() ? message.reexec.toString() : undefined;
+    obj.disable_stack = message.disableStack ?? false;
+    obj.disable_storage = message.disableStorage ?? false;
+    obj.debug = message.debug === false ? undefined : message.debug;
+    obj.limit = message.limit === 0 ? undefined : message.limit;
     obj.overrides = message.overrides ? ChainConfig.toAmino(message.overrides) : undefined;
-    obj.enable_memory = message.enableMemory;
-    obj.enable_return_data = message.enableReturnData;
-    obj.tracer_json_config = message.tracerJsonConfig;
+    obj.enable_memory = message.enableMemory ?? false;
+    obj.enable_return_data = message.enableReturnData ?? false;
+    obj.tracer_json_config = message.tracerJsonConfig ?? "";
     return obj;
   },
   fromAminoMsg(object: TraceConfigAminoMsg): TraceConfig {

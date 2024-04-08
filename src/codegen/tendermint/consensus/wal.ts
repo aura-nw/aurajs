@@ -202,7 +202,7 @@ export const MsgInfo = {
   toAmino(message: MsgInfo): MsgInfoAmino {
     const obj: any = {};
     obj.msg = message.msg ? Message.toAmino(message.msg) : undefined;
-    obj.peer_id = message.peerId;
+    obj.peer_id = message.peerId === "" ? undefined : message.peerId;
     return obj;
   },
   fromAminoMsg(object: MsgInfoAminoMsg): MsgInfo {
@@ -315,9 +315,9 @@ export const TimeoutInfo = {
   toAmino(message: TimeoutInfo): TimeoutInfoAmino {
     const obj: any = {};
     obj.duration = message.duration ? Duration.toAmino(message.duration) : undefined;
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round;
-    obj.step = message.step;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = message.round === 0 ? undefined : message.round;
+    obj.step = message.step === 0 ? undefined : message.step;
     return obj;
   },
   fromAminoMsg(object: TimeoutInfoAminoMsg): TimeoutInfo {
@@ -390,7 +390,7 @@ export const EndHeight = {
   },
   toAmino(message: EndHeight): EndHeightAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EndHeightAminoMsg): EndHeight {

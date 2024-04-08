@@ -146,7 +146,7 @@ export const GenesisState = {
     if (message.revenues) {
       obj.revenues = message.revenues.map(e => e ? Revenue.toAmino(e) : undefined);
     } else {
-      obj.revenues = [];
+      obj.revenues = message.revenues;
     }
     return obj;
   },
@@ -246,9 +246,9 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.enable_revenue = message.enableRevenue;
-    obj.developer_shares = message.developerShares;
-    obj.addr_derivation_cost_create = message.addrDerivationCostCreate ? message.addrDerivationCostCreate.toString() : undefined;
+    obj.enable_revenue = message.enableRevenue === false ? undefined : message.enableRevenue;
+    obj.developer_shares = message.developerShares === "" ? undefined : message.developerShares;
+    obj.addr_derivation_cost_create = !message.addrDerivationCostCreate.isZero() ? message.addrDerivationCostCreate.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {

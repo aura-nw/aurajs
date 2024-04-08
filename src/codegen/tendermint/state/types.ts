@@ -303,7 +303,7 @@ export const ABCIResponses = {
     if (message.deliverTxs) {
       obj.deliver_txs = message.deliverTxs.map(e => e ? ResponseDeliverTx.toAmino(e) : undefined);
     } else {
-      obj.deliver_txs = [];
+      obj.deliver_txs = message.deliverTxs;
     }
     obj.end_block = message.endBlock ? ResponseEndBlock.toAmino(message.endBlock) : undefined;
     obj.begin_block = message.beginBlock ? ResponseBeginBlock.toAmino(message.beginBlock) : undefined;
@@ -393,7 +393,7 @@ export const ValidatorsInfo = {
   toAmino(message: ValidatorsInfo): ValidatorsInfoAmino {
     const obj: any = {};
     obj.validator_set = message.validatorSet ? ValidatorSet.toAmino(message.validatorSet) : undefined;
-    obj.last_height_changed = message.lastHeightChanged ? message.lastHeightChanged.toString() : undefined;
+    obj.last_height_changed = !message.lastHeightChanged.isZero() ? message.lastHeightChanged.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ValidatorsInfoAminoMsg): ValidatorsInfo {
@@ -480,7 +480,7 @@ export const ConsensusParamsInfo = {
   toAmino(message: ConsensusParamsInfo): ConsensusParamsInfoAmino {
     const obj: any = {};
     obj.consensus_params = message.consensusParams ? ConsensusParams.toAmino(message.consensusParams) : undefined;
-    obj.last_height_changed = message.lastHeightChanged ? message.lastHeightChanged.toString() : undefined;
+    obj.last_height_changed = !message.lastHeightChanged.isZero() ? message.lastHeightChanged.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ConsensusParamsInfoAminoMsg): ConsensusParamsInfo {
@@ -567,7 +567,7 @@ export const ABCIResponsesInfo = {
   toAmino(message: ABCIResponsesInfo): ABCIResponsesInfoAmino {
     const obj: any = {};
     obj.abci_responses = message.abciResponses ? ABCIResponses.toAmino(message.abciResponses) : undefined;
-    obj.height = message.height ? message.height.toString() : undefined;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ABCIResponsesInfoAminoMsg): ABCIResponsesInfo {
@@ -654,7 +654,7 @@ export const Version = {
   toAmino(message: Version): VersionAmino {
     const obj: any = {};
     obj.consensus = message.consensus ? Consensus.toAmino(message.consensus) : undefined;
-    obj.software = message.software;
+    obj.software = message.software === "" ? undefined : message.software;
     return obj;
   },
   fromAminoMsg(object: VersionAminoMsg): Version {
@@ -897,17 +897,17 @@ export const State = {
   toAmino(message: State): StateAmino {
     const obj: any = {};
     obj.version = message.version ? Version.toAmino(message.version) : undefined;
-    obj.chain_id = message.chainId;
-    obj.initial_height = message.initialHeight ? message.initialHeight.toString() : undefined;
-    obj.last_block_height = message.lastBlockHeight ? message.lastBlockHeight.toString() : undefined;
+    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
+    obj.initial_height = !message.initialHeight.isZero() ? message.initialHeight.toString() : undefined;
+    obj.last_block_height = !message.lastBlockHeight.isZero() ? message.lastBlockHeight.toString() : undefined;
     obj.last_block_id = message.lastBlockId ? BlockID.toAmino(message.lastBlockId) : undefined;
     obj.last_block_time = message.lastBlockTime ? Timestamp.toAmino(toTimestamp(message.lastBlockTime)) : undefined;
     obj.next_validators = message.nextValidators ? ValidatorSet.toAmino(message.nextValidators) : undefined;
     obj.validators = message.validators ? ValidatorSet.toAmino(message.validators) : undefined;
     obj.last_validators = message.lastValidators ? ValidatorSet.toAmino(message.lastValidators) : undefined;
-    obj.last_height_validators_changed = message.lastHeightValidatorsChanged ? message.lastHeightValidatorsChanged.toString() : undefined;
+    obj.last_height_validators_changed = !message.lastHeightValidatorsChanged.isZero() ? message.lastHeightValidatorsChanged.toString() : undefined;
     obj.consensus_params = message.consensusParams ? ConsensusParams.toAmino(message.consensusParams) : undefined;
-    obj.last_height_consensus_params_changed = message.lastHeightConsensusParamsChanged ? message.lastHeightConsensusParamsChanged.toString() : undefined;
+    obj.last_height_consensus_params_changed = !message.lastHeightConsensusParamsChanged.isZero() ? message.lastHeightConsensusParamsChanged.toString() : undefined;
     obj.last_results_hash = message.lastResultsHash ? base64FromBytes(message.lastResultsHash) : undefined;
     obj.app_hash = message.appHash ? base64FromBytes(message.appHash) : undefined;
     return obj;

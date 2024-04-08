@@ -774,7 +774,7 @@ export const QueryAccountRequest = {
   },
   toAmino(message: QueryAccountRequest): QueryAccountRequestAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     return obj;
   },
   fromAminoMsg(object: QueryAccountRequestAminoMsg): QueryAccountRequest {
@@ -873,9 +873,9 @@ export const QueryAccountResponse = {
   },
   toAmino(message: QueryAccountResponse): QueryAccountResponseAmino {
     const obj: any = {};
-    obj.balance = message.balance;
-    obj.code_hash = message.codeHash;
-    obj.nonce = message.nonce ? message.nonce.toString() : undefined;
+    obj.balance = message.balance === "" ? undefined : message.balance;
+    obj.code_hash = message.codeHash === "" ? undefined : message.codeHash;
+    obj.nonce = !message.nonce.isZero() ? message.nonce.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryAccountResponseAminoMsg): QueryAccountResponse {
@@ -948,7 +948,7 @@ export const QueryCosmosAccountRequest = {
   },
   toAmino(message: QueryCosmosAccountRequest): QueryCosmosAccountRequestAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     return obj;
   },
   fromAminoMsg(object: QueryCosmosAccountRequestAminoMsg): QueryCosmosAccountRequest {
@@ -1047,9 +1047,9 @@ export const QueryCosmosAccountResponse = {
   },
   toAmino(message: QueryCosmosAccountResponse): QueryCosmosAccountResponseAmino {
     const obj: any = {};
-    obj.cosmos_address = message.cosmosAddress;
-    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
-    obj.account_number = message.accountNumber ? message.accountNumber.toString() : undefined;
+    obj.cosmos_address = message.cosmosAddress === "" ? undefined : message.cosmosAddress;
+    obj.sequence = !message.sequence.isZero() ? message.sequence.toString() : undefined;
+    obj.account_number = !message.accountNumber.isZero() ? message.accountNumber.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryCosmosAccountResponseAminoMsg): QueryCosmosAccountResponse {
@@ -1122,7 +1122,7 @@ export const QueryValidatorAccountRequest = {
   },
   toAmino(message: QueryValidatorAccountRequest): QueryValidatorAccountRequestAmino {
     const obj: any = {};
-    obj.cons_address = message.consAddress;
+    obj.cons_address = message.consAddress === "" ? undefined : message.consAddress;
     return obj;
   },
   fromAminoMsg(object: QueryValidatorAccountRequestAminoMsg): QueryValidatorAccountRequest {
@@ -1221,9 +1221,9 @@ export const QueryValidatorAccountResponse = {
   },
   toAmino(message: QueryValidatorAccountResponse): QueryValidatorAccountResponseAmino {
     const obj: any = {};
-    obj.account_address = message.accountAddress;
-    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
-    obj.account_number = message.accountNumber ? message.accountNumber.toString() : undefined;
+    obj.account_address = message.accountAddress === "" ? undefined : message.accountAddress;
+    obj.sequence = !message.sequence.isZero() ? message.sequence.toString() : undefined;
+    obj.account_number = !message.accountNumber.isZero() ? message.accountNumber.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryValidatorAccountResponseAminoMsg): QueryValidatorAccountResponse {
@@ -1296,7 +1296,7 @@ export const QueryBalanceRequest = {
   },
   toAmino(message: QueryBalanceRequest): QueryBalanceRequestAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     return obj;
   },
   fromAminoMsg(object: QueryBalanceRequestAminoMsg): QueryBalanceRequest {
@@ -1369,7 +1369,7 @@ export const QueryBalanceResponse = {
   },
   toAmino(message: QueryBalanceResponse): QueryBalanceResponseAmino {
     const obj: any = {};
-    obj.balance = message.balance;
+    obj.balance = message.balance === "" ? undefined : message.balance;
     return obj;
   },
   fromAminoMsg(object: QueryBalanceResponseAminoMsg): QueryBalanceResponse {
@@ -1455,8 +1455,8 @@ export const QueryStorageRequest = {
   },
   toAmino(message: QueryStorageRequest): QueryStorageRequestAmino {
     const obj: any = {};
-    obj.address = message.address;
-    obj.key = message.key;
+    obj.address = message.address === "" ? undefined : message.address;
+    obj.key = message.key === "" ? undefined : message.key;
     return obj;
   },
   fromAminoMsg(object: QueryStorageRequestAminoMsg): QueryStorageRequest {
@@ -1529,7 +1529,7 @@ export const QueryStorageResponse = {
   },
   toAmino(message: QueryStorageResponse): QueryStorageResponseAmino {
     const obj: any = {};
-    obj.value = message.value;
+    obj.value = message.value === "" ? undefined : message.value;
     return obj;
   },
   fromAminoMsg(object: QueryStorageResponseAminoMsg): QueryStorageResponse {
@@ -1602,7 +1602,7 @@ export const QueryCodeRequest = {
   },
   toAmino(message: QueryCodeRequest): QueryCodeRequestAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     return obj;
   },
   fromAminoMsg(object: QueryCodeRequestAminoMsg): QueryCodeRequest {
@@ -1761,7 +1761,7 @@ export const QueryTxLogsRequest = {
   },
   toAmino(message: QueryTxLogsRequest): QueryTxLogsRequestAmino {
     const obj: any = {};
-    obj.hash = message.hash;
+    obj.hash = message.hash === "" ? undefined : message.hash;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1853,7 +1853,7 @@ export const QueryTxLogsResponse = {
     if (message.logs) {
       obj.logs = message.logs.map(e => e ? Log.toAmino(e) : undefined);
     } else {
-      obj.logs = [];
+      obj.logs = message.logs;
     }
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
@@ -2098,9 +2098,9 @@ export const EthCallRequest = {
   toAmino(message: EthCallRequest): EthCallRequestAmino {
     const obj: any = {};
     obj.args = message.args ? base64FromBytes(message.args) : undefined;
-    obj.gas_cap = message.gasCap ? message.gasCap.toString() : undefined;
+    obj.gas_cap = !message.gasCap.isZero() ? message.gasCap.toString() : undefined;
     obj.proposer_address = message.proposerAddress ? base64FromBytes(message.proposerAddress) : undefined;
-    obj.chain_id = message.chainId ? message.chainId.toString() : undefined;
+    obj.chain_id = !message.chainId.isZero() ? message.chainId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EthCallRequestAminoMsg): EthCallRequest {
@@ -2173,7 +2173,7 @@ export const EstimateGasResponse = {
   },
   toAmino(message: EstimateGasResponse): EstimateGasResponseAmino {
     const obj: any = {};
-    obj.gas = message.gas ? message.gas.toString() : undefined;
+    obj.gas = !message.gas.isZero() ? message.gas.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: EstimateGasResponseAminoMsg): EstimateGasResponse {
@@ -2357,14 +2357,14 @@ export const QueryTraceTxRequest = {
     if (message.predecessors) {
       obj.predecessors = message.predecessors.map(e => e ? MsgEthereumTx.toAmino(e) : undefined);
     } else {
-      obj.predecessors = [];
+      obj.predecessors = message.predecessors;
     }
-    obj.block_number = message.blockNumber ? message.blockNumber.toString() : undefined;
-    obj.block_hash = message.blockHash;
+    obj.block_number = !message.blockNumber.isZero() ? message.blockNumber.toString() : undefined;
+    obj.block_hash = message.blockHash === "" ? undefined : message.blockHash;
     obj.block_time = message.blockTime ? Timestamp.toAmino(toTimestamp(message.blockTime)) : undefined;
     obj.proposer_address = message.proposerAddress ? base64FromBytes(message.proposerAddress) : undefined;
-    obj.chain_id = message.chainId ? message.chainId.toString() : undefined;
-    obj.block_max_gas = message.blockMaxGas ? message.blockMaxGas.toString() : undefined;
+    obj.chain_id = !message.chainId.isZero() ? message.chainId.toString() : undefined;
+    obj.block_max_gas = !message.blockMaxGas.isZero() ? message.blockMaxGas.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryTraceTxRequestAminoMsg): QueryTraceTxRequest {
@@ -2606,15 +2606,15 @@ export const QueryTraceBlockRequest = {
     if (message.txs) {
       obj.txs = message.txs.map(e => e ? MsgEthereumTx.toAmino(e) : undefined);
     } else {
-      obj.txs = [];
+      obj.txs = message.txs;
     }
     obj.trace_config = message.traceConfig ? TraceConfig.toAmino(message.traceConfig) : undefined;
-    obj.block_number = message.blockNumber ? message.blockNumber.toString() : undefined;
-    obj.block_hash = message.blockHash;
+    obj.block_number = !message.blockNumber.isZero() ? message.blockNumber.toString() : undefined;
+    obj.block_hash = message.blockHash === "" ? undefined : message.blockHash;
     obj.block_time = message.blockTime ? Timestamp.toAmino(toTimestamp(message.blockTime)) : undefined;
     obj.proposer_address = message.proposerAddress ? base64FromBytes(message.proposerAddress) : undefined;
-    obj.chain_id = message.chainId ? message.chainId.toString() : undefined;
-    obj.block_max_gas = message.blockMaxGas ? message.blockMaxGas.toString() : undefined;
+    obj.chain_id = !message.chainId.isZero() ? message.chainId.toString() : undefined;
+    obj.block_max_gas = !message.blockMaxGas.isZero() ? message.blockMaxGas.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryTraceBlockRequestAminoMsg): QueryTraceBlockRequest {
@@ -2817,7 +2817,7 @@ export const QueryBaseFeeResponse = {
   },
   toAmino(message: QueryBaseFeeResponse): QueryBaseFeeResponseAmino {
     const obj: any = {};
-    obj.base_fee = message.baseFee;
+    obj.base_fee = message.baseFee === "" ? undefined : message.baseFee;
     return obj;
   },
   fromAminoMsg(object: QueryBaseFeeResponseAminoMsg): QueryBaseFeeResponse {

@@ -204,8 +204,8 @@ export const EventCreateClawbackVestingAccount = {
   },
   toAmino(message: EventCreateClawbackVestingAccount): EventCreateClawbackVestingAccountAmino {
     const obj: any = {};
-    obj.funder = message.funder;
-    obj.vesting_account = message.vestingAccount;
+    obj.funder = message.funder === "" ? undefined : message.funder;
+    obj.vesting_account = message.vestingAccount === "" ? undefined : message.vestingAccount;
     return obj;
   },
   fromAminoMsg(object: EventCreateClawbackVestingAccountAminoMsg): EventCreateClawbackVestingAccount {
@@ -317,10 +317,10 @@ export const EventFundVestingAccount = {
   },
   toAmino(message: EventFundVestingAccount): EventFundVestingAccountAmino {
     const obj: any = {};
-    obj.funder = message.funder;
-    obj.coins = message.coins;
-    obj.start_time = message.startTime;
-    obj.vesting_account = message.vestingAccount;
+    obj.funder = message.funder === "" ? undefined : message.funder;
+    obj.coins = message.coins === "" ? undefined : message.coins;
+    obj.start_time = message.startTime === "" ? undefined : message.startTime;
+    obj.vesting_account = message.vestingAccount === "" ? undefined : message.vestingAccount;
     return obj;
   },
   fromAminoMsg(object: EventFundVestingAccountAminoMsg): EventFundVestingAccount {
@@ -419,9 +419,9 @@ export const EventClawback = {
   },
   toAmino(message: EventClawback): EventClawbackAmino {
     const obj: any = {};
-    obj.funder = message.funder;
-    obj.account = message.account;
-    obj.destination = message.destination;
+    obj.funder = message.funder === "" ? undefined : message.funder;
+    obj.account = message.account === "" ? undefined : message.account;
+    obj.destination = message.destination === "" ? undefined : message.destination;
     return obj;
   },
   fromAminoMsg(object: EventClawbackAminoMsg): EventClawback {
@@ -520,9 +520,9 @@ export const EventUpdateVestingFunder = {
   },
   toAmino(message: EventUpdateVestingFunder): EventUpdateVestingFunderAmino {
     const obj: any = {};
-    obj.funder = message.funder;
-    obj.account = message.account;
-    obj.new_funder = message.newFunder;
+    obj.funder = message.funder === "" ? undefined : message.funder;
+    obj.account = message.account === "" ? undefined : message.account;
+    obj.new_funder = message.newFunder === "" ? undefined : message.newFunder;
     return obj;
   },
   fromAminoMsg(object: EventUpdateVestingFunderAminoMsg): EventUpdateVestingFunder {

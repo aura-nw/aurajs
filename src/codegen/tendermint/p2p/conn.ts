@@ -283,8 +283,8 @@ export const PacketMsg = {
   },
   toAmino(message: PacketMsg): PacketMsgAmino {
     const obj: any = {};
-    obj.channel_id = message.channelId;
-    obj.eof = message.eof;
+    obj.channel_id = message.channelId === 0 ? undefined : message.channelId;
+    obj.eof = message.eof === false ? undefined : message.eof;
     obj.data = message.data ? base64FromBytes(message.data) : undefined;
     return obj;
   },

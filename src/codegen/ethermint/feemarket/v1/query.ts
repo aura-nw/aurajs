@@ -368,7 +368,7 @@ export const QueryBaseFeeResponse = {
   },
   toAmino(message: QueryBaseFeeResponse): QueryBaseFeeResponseAmino {
     const obj: any = {};
-    obj.base_fee = message.baseFee;
+    obj.base_fee = message.baseFee === "" ? undefined : message.baseFee;
     return obj;
   },
   fromAminoMsg(object: QueryBaseFeeResponseAminoMsg): QueryBaseFeeResponse {
@@ -498,7 +498,7 @@ export const QueryBlockGasResponse = {
   },
   toAmino(message: QueryBlockGasResponse): QueryBlockGasResponseAmino {
     const obj: any = {};
-    obj.gas = message.gas ? message.gas.toString() : undefined;
+    obj.gas = !message.gas.isZero() ? message.gas.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: QueryBlockGasResponseAminoMsg): QueryBlockGasResponse {

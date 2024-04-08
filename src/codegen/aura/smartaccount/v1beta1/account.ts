@@ -135,10 +135,10 @@ export const SmartAccount = {
   },
   toAmino(message: SmartAccount): SmartAccountAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     obj.pub_key = message.pubKey ? Any.toAmino(message.pubKey) : undefined;
-    obj.account_number = message.accountNumber ? message.accountNumber.toString() : undefined;
-    obj.sequence = message.sequence ? message.sequence.toString() : undefined;
+    obj.account_number = !message.accountNumber.isZero() ? message.accountNumber.toString() : undefined;
+    obj.sequence = !message.sequence.isZero() ? message.sequence.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: SmartAccountAminoMsg): SmartAccount {

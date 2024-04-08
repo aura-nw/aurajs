@@ -165,7 +165,7 @@ export const PexAddrs = {
     if (message.addrs) {
       obj.addrs = message.addrs.map(e => e ? NetAddress.toAmino(e) : undefined);
     } else {
-      obj.addrs = [];
+      obj.addrs = message.addrs;
     }
     return obj;
   },

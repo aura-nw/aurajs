@@ -263,8 +263,8 @@ export const MsgConvertCoin = {
   toAmino(message: MsgConvertCoin): MsgConvertCoinAmino {
     const obj: any = {};
     obj.coin = message.coin ? Coin.toAmino(message.coin) : undefined;
-    obj.receiver = message.receiver;
-    obj.sender = message.sender;
+    obj.receiver = message.receiver === "" ? undefined : message.receiver;
+    obj.sender = message.sender === "" ? undefined : message.sender;
     return obj;
   },
   fromAminoMsg(object: MsgConvertCoinAminoMsg): MsgConvertCoin {
@@ -433,10 +433,10 @@ export const MsgConvertERC20 = {
   },
   toAmino(message: MsgConvertERC20): MsgConvertERC20Amino {
     const obj: any = {};
-    obj.contract_address = message.contractAddress;
-    obj.amount = message.amount;
-    obj.receiver = message.receiver;
-    obj.sender = message.sender;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
+    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.receiver = message.receiver === "" ? undefined : message.receiver;
+    obj.sender = message.sender === "" ? undefined : message.sender;
     return obj;
   },
   fromAminoMsg(object: MsgConvertERC20AminoMsg): MsgConvertERC20 {
@@ -579,7 +579,7 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority;
+    obj.authority = message.authority === "" ? undefined : message.authority;
     obj.params = message.params ? Params.toAmino(message.params) : undefined;
     return obj;
   },

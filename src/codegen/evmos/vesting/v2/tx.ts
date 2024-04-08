@@ -398,9 +398,9 @@ export const MsgCreateClawbackVestingAccount = {
   },
   toAmino(message: MsgCreateClawbackVestingAccount): MsgCreateClawbackVestingAccountAmino {
     const obj: any = {};
-    obj.funder_address = message.funderAddress;
-    obj.vesting_address = message.vestingAddress;
-    obj.enable_gov_clawback = message.enableGovClawback;
+    obj.funder_address = message.funderAddress === "" ? undefined : message.funderAddress;
+    obj.vesting_address = message.vestingAddress === "" ? undefined : message.vestingAddress;
+    obj.enable_gov_clawback = message.enableGovClawback === false ? undefined : message.enableGovClawback;
     return obj;
   },
   fromAminoMsg(object: MsgCreateClawbackVestingAccountAminoMsg): MsgCreateClawbackVestingAccount {
@@ -586,18 +586,18 @@ export const MsgFundVestingAccount = {
   },
   toAmino(message: MsgFundVestingAccount): MsgFundVestingAccountAmino {
     const obj: any = {};
-    obj.funder_address = message.funderAddress;
-    obj.vesting_address = message.vestingAddress;
+    obj.funder_address = message.funderAddress === "" ? undefined : message.funderAddress;
+    obj.vesting_address = message.vestingAddress === "" ? undefined : message.vestingAddress;
     obj.start_time = message.startTime ? Timestamp.toAmino(toTimestamp(message.startTime)) : undefined;
     if (message.lockupPeriods) {
       obj.lockup_periods = message.lockupPeriods.map(e => e ? Period.toAmino(e) : undefined);
     } else {
-      obj.lockup_periods = [];
+      obj.lockup_periods = message.lockupPeriods;
     }
     if (message.vestingPeriods) {
       obj.vesting_periods = message.vestingPeriods.map(e => e ? Period.toAmino(e) : undefined);
     } else {
-      obj.vesting_periods = [];
+      obj.vesting_periods = message.vestingPeriods;
     }
     return obj;
   },
@@ -754,9 +754,9 @@ export const MsgClawback = {
   },
   toAmino(message: MsgClawback): MsgClawbackAmino {
     const obj: any = {};
-    obj.funder_address = message.funderAddress;
-    obj.account_address = message.accountAddress;
-    obj.dest_address = message.destAddress;
+    obj.funder_address = message.funderAddress === "" ? undefined : message.funderAddress;
+    obj.account_address = message.accountAddress === "" ? undefined : message.accountAddress;
+    obj.dest_address = message.destAddress === "" ? undefined : message.destAddress;
     return obj;
   },
   fromAminoMsg(object: MsgClawbackAminoMsg): MsgClawback {
@@ -834,7 +834,7 @@ export const MsgClawbackResponse = {
     if (message.coins) {
       obj.coins = message.coins.map(e => e ? Coin.toAmino(e) : undefined);
     } else {
-      obj.coins = [];
+      obj.coins = message.coins;
     }
     return obj;
   },
@@ -934,9 +934,9 @@ export const MsgUpdateVestingFunder = {
   },
   toAmino(message: MsgUpdateVestingFunder): MsgUpdateVestingFunderAmino {
     const obj: any = {};
-    obj.funder_address = message.funderAddress;
-    obj.new_funder_address = message.newFunderAddress;
-    obj.vesting_address = message.vestingAddress;
+    obj.funder_address = message.funderAddress === "" ? undefined : message.funderAddress;
+    obj.new_funder_address = message.newFunderAddress === "" ? undefined : message.newFunderAddress;
+    obj.vesting_address = message.vestingAddress === "" ? undefined : message.vestingAddress;
     return obj;
   },
   fromAminoMsg(object: MsgUpdateVestingFunderAminoMsg): MsgUpdateVestingFunder {
@@ -1066,7 +1066,7 @@ export const MsgConvertVestingAccount = {
   },
   toAmino(message: MsgConvertVestingAccount): MsgConvertVestingAccountAmino {
     const obj: any = {};
-    obj.vesting_address = message.vestingAddress;
+    obj.vesting_address = message.vestingAddress === "" ? undefined : message.vestingAddress;
     return obj;
   },
   fromAminoMsg(object: MsgConvertVestingAccountAminoMsg): MsgConvertVestingAccount {

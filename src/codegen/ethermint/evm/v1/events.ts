@@ -260,13 +260,13 @@ export const EventEthereumTx = {
   },
   toAmino(message: EventEthereumTx): EventEthereumTxAmino {
     const obj: any = {};
-    obj.amount = message.amount;
-    obj.eth_hash = message.ethHash;
-    obj.index = message.index;
-    obj.gas_used = message.gasUsed;
-    obj.hash = message.hash;
-    obj.recipient = message.recipient;
-    obj.eth_tx_failed = message.ethTxFailed;
+    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.eth_hash = message.ethHash === "" ? undefined : message.ethHash;
+    obj.index = message.index === "" ? undefined : message.index;
+    obj.gas_used = message.gasUsed === "" ? undefined : message.gasUsed;
+    obj.hash = message.hash === "" ? undefined : message.hash;
+    obj.recipient = message.recipient === "" ? undefined : message.recipient;
+    obj.eth_tx_failed = message.ethTxFailed === "" ? undefined : message.ethTxFailed;
     return obj;
   },
   fromAminoMsg(object: EventEthereumTxAminoMsg): EventEthereumTx {
@@ -344,7 +344,7 @@ export const EventTxLog = {
     if (message.txLogs) {
       obj.tx_logs = message.txLogs.map(e => e);
     } else {
-      obj.tx_logs = [];
+      obj.tx_logs = message.txLogs;
     }
     return obj;
   },
@@ -444,9 +444,9 @@ export const EventMessage = {
   },
   toAmino(message: EventMessage): EventMessageAmino {
     const obj: any = {};
-    obj.module = message.module;
-    obj.sender = message.sender;
-    obj.tx_type = message.txType;
+    obj.module = message.module === "" ? undefined : message.module;
+    obj.sender = message.sender === "" ? undefined : message.sender;
+    obj.tx_type = message.txType === "" ? undefined : message.txType;
     return obj;
   },
   fromAminoMsg(object: EventMessageAminoMsg): EventMessage {
@@ -519,7 +519,7 @@ export const EventBlockBloom = {
   },
   toAmino(message: EventBlockBloom): EventBlockBloomAmino {
     const obj: any = {};
-    obj.bloom = message.bloom;
+    obj.bloom = message.bloom === "" ? undefined : message.bloom;
     return obj;
   },
   fromAminoMsg(object: EventBlockBloomAminoMsg): EventBlockBloom {

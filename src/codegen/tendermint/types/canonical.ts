@@ -275,7 +275,7 @@ export const CanonicalPartSetHeader = {
   },
   toAmino(message: CanonicalPartSetHeader): CanonicalPartSetHeaderAmino {
     const obj: any = {};
-    obj.total = message.total;
+    obj.total = message.total === 0 ? undefined : message.total;
     obj.hash = message.hash ? base64FromBytes(message.hash) : undefined;
     return obj;
   },
@@ -403,7 +403,7 @@ export const CanonicalProposal = {
   fromAmino(object: CanonicalProposalAmino): CanonicalProposal {
     const message = createBaseCanonicalProposal();
     if (object.type !== undefined && object.type !== null) {
-      message.type = signedMsgTypeFromJSON(object.type);
+      message.type = object.type;
     }
     if (object.height !== undefined && object.height !== null) {
       message.height = Long.fromString(object.height);
@@ -427,13 +427,13 @@ export const CanonicalProposal = {
   },
   toAmino(message: CanonicalProposal): CanonicalProposalAmino {
     const obj: any = {};
-    obj.type = signedMsgTypeToJSON(message.type);
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round ? message.round.toString() : undefined;
-    obj.pol_round = message.polRound ? message.polRound.toString() : undefined;
+    obj.type = message.type === 0 ? undefined : message.type;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = !message.round.isZero() ? message.round.toString() : undefined;
+    obj.pol_round = !message.polRound.isZero() ? message.polRound.toString() : undefined;
     obj.block_id = message.blockId ? CanonicalBlockID.toAmino(message.blockId) : undefined;
     obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.chain_id = message.chainId;
+    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
     return obj;
   },
   fromAminoMsg(object: CanonicalProposalAminoMsg): CanonicalProposal {
@@ -550,7 +550,7 @@ export const CanonicalVote = {
   fromAmino(object: CanonicalVoteAmino): CanonicalVote {
     const message = createBaseCanonicalVote();
     if (object.type !== undefined && object.type !== null) {
-      message.type = signedMsgTypeFromJSON(object.type);
+      message.type = object.type;
     }
     if (object.height !== undefined && object.height !== null) {
       message.height = Long.fromString(object.height);
@@ -571,12 +571,12 @@ export const CanonicalVote = {
   },
   toAmino(message: CanonicalVote): CanonicalVoteAmino {
     const obj: any = {};
-    obj.type = signedMsgTypeToJSON(message.type);
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round ? message.round.toString() : undefined;
+    obj.type = message.type === 0 ? undefined : message.type;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = !message.round.isZero() ? message.round.toString() : undefined;
     obj.block_id = message.blockId ? CanonicalBlockID.toAmino(message.blockId) : undefined;
     obj.timestamp = message.timestamp ? Timestamp.toAmino(toTimestamp(message.timestamp)) : undefined;
-    obj.chain_id = message.chainId;
+    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
     return obj;
   },
   fromAminoMsg(object: CanonicalVoteAminoMsg): CanonicalVote {

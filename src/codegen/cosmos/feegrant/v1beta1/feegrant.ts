@@ -178,33 +178,6 @@ export interface GrantSDKType {
   grantee: string;
   allowance?: AnySDKType;
 }
-/** AllowedContractAllowance creates allowance only for specified contract address. */
-export interface AllowedContractAllowance {
-  /** allowance can be any of basic and periodic fee allowance. */
-  allowance?: Any;
-  /** allowed_address are the addresses for which the grantee has the access. */
-  allowedAddress: string[];
-}
-export interface AllowedContractAllowanceProtoMsg {
-  typeUrl: "/cosmos.feegrant.v1beta1.AllowedContractAllowance";
-  value: Uint8Array;
-}
-/** AllowedContractAllowance creates allowance only for specified contract address. */
-export interface AllowedContractAllowanceAmino {
-  /** allowance can be any of basic and periodic fee allowance. */
-  allowance?: AnyAmino;
-  /** allowed_address are the addresses for which the grantee has the access. */
-  allowed_address?: string[];
-}
-export interface AllowedContractAllowanceAminoMsg {
-  type: "cosmos-sdk/AllowedContractAllowance";
-  value: AllowedContractAllowanceAmino;
-}
-/** AllowedContractAllowance creates allowance only for specified contract address. */
-export interface AllowedContractAllowanceSDKType {
-  allowance?: AnySDKType;
-  allowed_address: string[];
-}
 function createBaseBasicAllowance(): BasicAllowance {
   return {
     spendLimit: [],
@@ -277,7 +250,7 @@ export const BasicAllowance = {
     if (message.spendLimit) {
       obj.spend_limit = message.spendLimit.map(e => e ? Coin.toAmino(e) : undefined);
     } else {
-      obj.spend_limit = [];
+      obj.spend_limit = message.spendLimit;
     }
     obj.expiration = message.expiration ? Timestamp.toAmino(toTimestamp(message.expiration)) : undefined;
     return obj;
@@ -414,17 +387,17 @@ export const PeriodicAllowance = {
   },
   toAmino(message: PeriodicAllowance): PeriodicAllowanceAmino {
     const obj: any = {};
-    obj.basic = message.basic ? BasicAllowance.toAmino(message.basic) : BasicAllowance.fromPartial({});
-    obj.period = message.period ? Duration.toAmino(message.period) : Duration.fromPartial({});
+    obj.basic = message.basic ? BasicAllowance.toAmino(message.basic) : BasicAllowance.toAmino(BasicAllowance.fromPartial({}));
+    obj.period = message.period ? Duration.toAmino(message.period) : Duration.toAmino(Duration.fromPartial({}));
     if (message.periodSpendLimit) {
       obj.period_spend_limit = message.periodSpendLimit.map(e => e ? Coin.toAmino(e) : undefined);
     } else {
-      obj.period_spend_limit = [];
+      obj.period_spend_limit = message.periodSpendLimit;
     }
     if (message.periodCanSpend) {
       obj.period_can_spend = message.periodCanSpend.map(e => e ? Coin.toAmino(e) : undefined);
     } else {
-      obj.period_can_spend = [];
+      obj.period_can_spend = message.periodCanSpend;
     }
     obj.period_reset = message.periodReset ? Timestamp.toAmino(toTimestamp(message.periodReset)) : new Date();
     return obj;
@@ -524,7 +497,7 @@ export const AllowedMsgAllowance = {
     if (message.allowedMessages) {
       obj.allowed_messages = message.allowedMessages.map(e => e);
     } else {
-      obj.allowed_messages = [];
+      obj.allowed_messages = message.allowedMessages;
     }
     return obj;
   },
@@ -630,8 +603,8 @@ export const Grant = {
   },
   toAmino(message: Grant): GrantAmino {
     const obj: any = {};
-    obj.granter = message.granter;
-    obj.grantee = message.grantee;
+    obj.granter = message.granter === "" ? undefined : message.granter;
+    obj.grantee = message.grantee === "" ? undefined : message.grantee;
     obj.allowance = message.allowance ? Any.toAmino(message.allowance) : undefined;
     return obj;
   },
@@ -654,105 +627,6 @@ export const Grant = {
     return {
       typeUrl: "/cosmos.feegrant.v1beta1.Grant",
       value: Grant.encode(message).finish()
-    };
-  }
-};
-function createBaseAllowedContractAllowance(): AllowedContractAllowance {
-  return {
-    allowance: undefined,
-    allowedAddress: []
-  };
-}
-export const AllowedContractAllowance = {
-  typeUrl: "/cosmos.feegrant.v1beta1.AllowedContractAllowance",
-  encode(message: AllowedContractAllowance, writer: _m0.Writer = _m0.Writer.create()): _m0.Writer {
-    if (message.allowance !== undefined) {
-      Any.encode(message.allowance, writer.uint32(10).fork()).ldelim();
-    }
-    for (const v of message.allowedAddress) {
-      writer.uint32(18).string(v!);
-    }
-    return writer;
-  },
-  decode(input: _m0.Reader | Uint8Array, length?: number): AllowedContractAllowance {
-    const reader = input instanceof _m0.Reader ? input : new _m0.Reader(input);
-    let end = length === undefined ? reader.len : reader.pos + length;
-    const message = createBaseAllowedContractAllowance();
-    while (reader.pos < end) {
-      const tag = reader.uint32();
-      switch (tag >>> 3) {
-        case 1:
-          message.allowance = Any.decode(reader, reader.uint32());
-          break;
-        case 2:
-          message.allowedAddress.push(reader.string());
-          break;
-        default:
-          reader.skipType(tag & 7);
-          break;
-      }
-    }
-    return message;
-  },
-  fromJSON(object: any): AllowedContractAllowance {
-    return {
-      allowance: isSet(object.allowance) ? Any.fromJSON(object.allowance) : undefined,
-      allowedAddress: Array.isArray(object?.allowedAddress) ? object.allowedAddress.map((e: any) => String(e)) : []
-    };
-  },
-  toJSON(message: AllowedContractAllowance): unknown {
-    const obj: any = {};
-    message.allowance !== undefined && (obj.allowance = message.allowance ? Any.toJSON(message.allowance) : undefined);
-    if (message.allowedAddress) {
-      obj.allowedAddress = message.allowedAddress.map(e => e);
-    } else {
-      obj.allowedAddress = [];
-    }
-    return obj;
-  },
-  fromPartial(object: Partial<AllowedContractAllowance>): AllowedContractAllowance {
-    const message = createBaseAllowedContractAllowance();
-    message.allowance = object.allowance !== undefined && object.allowance !== null ? Any.fromPartial(object.allowance) : undefined;
-    message.allowedAddress = object.allowedAddress?.map(e => e) || [];
-    return message;
-  },
-  fromAmino(object: AllowedContractAllowanceAmino): AllowedContractAllowance {
-    const message = createBaseAllowedContractAllowance();
-    if (object.allowance !== undefined && object.allowance !== null) {
-      message.allowance = Any.fromAmino(object.allowance);
-    }
-    message.allowedAddress = object.allowed_address?.map(e => e) || [];
-    return message;
-  },
-  toAmino(message: AllowedContractAllowance): AllowedContractAllowanceAmino {
-    const obj: any = {};
-    obj.allowance = message.allowance ? Any.toAmino(message.allowance) : undefined;
-    if (message.allowedAddress) {
-      obj.allowed_address = message.allowedAddress.map(e => e);
-    } else {
-      obj.allowed_address = [];
-    }
-    return obj;
-  },
-  fromAminoMsg(object: AllowedContractAllowanceAminoMsg): AllowedContractAllowance {
-    return AllowedContractAllowance.fromAmino(object.value);
-  },
-  toAminoMsg(message: AllowedContractAllowance): AllowedContractAllowanceAminoMsg {
-    return {
-      type: "cosmos-sdk/AllowedContractAllowance",
-      value: AllowedContractAllowance.toAmino(message)
-    };
-  },
-  fromProtoMsg(message: AllowedContractAllowanceProtoMsg): AllowedContractAllowance {
-    return AllowedContractAllowance.decode(message.value);
-  },
-  toProto(message: AllowedContractAllowance): Uint8Array {
-    return AllowedContractAllowance.encode(message).finish();
-  },
-  toProtoMsg(message: AllowedContractAllowance): AllowedContractAllowanceProtoMsg {
-    return {
-      typeUrl: "/cosmos.feegrant.v1beta1.AllowedContractAllowance",
-      value: AllowedContractAllowance.encode(message).finish()
     };
   }
 };

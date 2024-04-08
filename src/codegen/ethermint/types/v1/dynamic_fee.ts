@@ -76,7 +76,7 @@ export const ExtensionOptionDynamicFeeTx = {
   },
   toAmino(message: ExtensionOptionDynamicFeeTx): ExtensionOptionDynamicFeeTxAmino {
     const obj: any = {};
-    obj.max_priority_price = message.maxPriorityPrice;
+    obj.max_priority_price = message.maxPriorityPrice === "" ? undefined : message.maxPriorityPrice;
     return obj;
   },
   fromAminoMsg(object: ExtensionOptionDynamicFeeTxAminoMsg): ExtensionOptionDynamicFeeTx {

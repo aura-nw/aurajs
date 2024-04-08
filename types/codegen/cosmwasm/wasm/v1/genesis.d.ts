@@ -15,9 +15,9 @@ export interface GenesisStateProtoMsg {
 /** GenesisState - genesis state of x/wasm */
 export interface GenesisStateAmino {
     params: ParamsAmino;
-    codes: CodeAmino[];
-    contracts: ContractAmino[];
-    sequences: SequenceAmino[];
+    codes?: CodeAmino[];
+    contracts?: ContractAmino[];
+    sequences?: SequenceAmino[];
 }
 export interface GenesisStateAminoMsg {
     type: "wasm/GenesisState";

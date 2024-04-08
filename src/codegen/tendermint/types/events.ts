@@ -103,9 +103,9 @@ export const EventDataRoundState = {
   },
   toAmino(message: EventDataRoundState): EventDataRoundStateAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round;
-    obj.step = message.step;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = message.round === 0 ? undefined : message.round;
+    obj.step = message.step === "" ? undefined : message.step;
     return obj;
   },
   fromAminoMsg(object: EventDataRoundStateAminoMsg): EventDataRoundState {

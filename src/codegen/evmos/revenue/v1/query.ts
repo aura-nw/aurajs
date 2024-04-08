@@ -421,7 +421,7 @@ export const QueryRevenuesResponse = {
     if (message.revenues) {
       obj.revenues = message.revenues.map(e => e ? Revenue.toAmino(e) : undefined);
     } else {
-      obj.revenues = [];
+      obj.revenues = message.revenues;
     }
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
@@ -496,7 +496,7 @@ export const QueryRevenueRequest = {
   },
   toAmino(message: QueryRevenueRequest): QueryRevenueRequestAmino {
     const obj: any = {};
-    obj.contract_address = message.contractAddress;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
     return obj;
   },
   fromAminoMsg(object: QueryRevenueRequestAminoMsg): QueryRevenueRequest {
@@ -785,7 +785,7 @@ export const QueryDeployerRevenuesRequest = {
   },
   toAmino(message: QueryDeployerRevenuesRequest): QueryDeployerRevenuesRequestAmino {
     const obj: any = {};
-    obj.deployer_address = message.deployerAddress;
+    obj.deployer_address = message.deployerAddress === "" ? undefined : message.deployerAddress;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -877,7 +877,7 @@ export const QueryDeployerRevenuesResponse = {
     if (message.contractAddresses) {
       obj.contract_addresses = message.contractAddresses.map(e => e);
     } else {
-      obj.contract_addresses = [];
+      obj.contract_addresses = message.contractAddresses;
     }
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;
@@ -965,7 +965,7 @@ export const QueryWithdrawerRevenuesRequest = {
   },
   toAmino(message: QueryWithdrawerRevenuesRequest): QueryWithdrawerRevenuesRequestAmino {
     const obj: any = {};
-    obj.withdrawer_address = message.withdrawerAddress;
+    obj.withdrawer_address = message.withdrawerAddress === "" ? undefined : message.withdrawerAddress;
     obj.pagination = message.pagination ? PageRequest.toAmino(message.pagination) : undefined;
     return obj;
   },
@@ -1057,7 +1057,7 @@ export const QueryWithdrawerRevenuesResponse = {
     if (message.contractAddresses) {
       obj.contract_addresses = message.contractAddresses.map(e => e);
     } else {
-      obj.contract_addresses = [];
+      obj.contract_addresses = message.contractAddresses;
     }
     obj.pagination = message.pagination ? PageResponse.toAmino(message.pagination) : undefined;
     return obj;

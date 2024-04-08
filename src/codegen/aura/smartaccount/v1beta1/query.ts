@@ -312,7 +312,7 @@ export const QueryGenerateAccountRequest = {
   },
   toAmino(message: QueryGenerateAccountRequest): QueryGenerateAccountRequestAmino {
     const obj: any = {};
-    obj.code_id = message.codeId ? message.codeId.toString() : undefined;
+    obj.code_id = !message.codeId.isZero() ? message.codeId.toString() : undefined;
     obj.salt = message.salt ? base64FromBytes(message.salt) : undefined;
     obj.init_msg = message.initMsg ? base64FromBytes(message.initMsg) : undefined;
     obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
@@ -388,7 +388,7 @@ export const QueryGenerateAccountResponse = {
   },
   toAmino(message: QueryGenerateAccountResponse): QueryGenerateAccountResponseAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     return obj;
   },
   fromAminoMsg(object: QueryGenerateAccountResponseAminoMsg): QueryGenerateAccountResponse {

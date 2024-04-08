@@ -203,13 +203,13 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.no_base_fee = message.noBaseFee;
-    obj.base_fee_change_denominator = message.baseFeeChangeDenominator;
-    obj.elasticity_multiplier = message.elasticityMultiplier;
-    obj.enable_height = message.enableHeight ? message.enableHeight.toString() : undefined;
-    obj.base_fee = message.baseFee;
-    obj.min_gas_price = message.minGasPrice;
-    obj.min_gas_multiplier = message.minGasMultiplier;
+    obj.no_base_fee = message.noBaseFee === false ? undefined : message.noBaseFee;
+    obj.base_fee_change_denominator = message.baseFeeChangeDenominator === 0 ? undefined : message.baseFeeChangeDenominator;
+    obj.elasticity_multiplier = message.elasticityMultiplier === 0 ? undefined : message.elasticityMultiplier;
+    obj.enable_height = !message.enableHeight.isZero() ? message.enableHeight.toString() : undefined;
+    obj.base_fee = message.baseFee === "" ? undefined : message.baseFee;
+    obj.min_gas_price = message.minGasPrice === "" ? undefined : message.minGasPrice;
+    obj.min_gas_multiplier = message.minGasMultiplier === "" ? undefined : message.minGasMultiplier;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {

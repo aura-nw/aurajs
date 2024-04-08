@@ -450,7 +450,7 @@ export interface CodeInfoResponseProtoMsg {
 }
 /** CodeInfoResponse contains code meta data from CodeInfo */
 export interface CodeInfoResponseAmino {
-    code_id?: string;
+    code_id: string;
     creator?: string;
     data_hash?: string;
     instantiate_permission: AccessConfigAmino;
@@ -478,7 +478,7 @@ export interface QueryCodeResponseProtoMsg {
 /** QueryCodeResponse is the response type for the Query/Code RPC method */
 export interface QueryCodeResponseAmino {
     code_info?: CodeInfoResponseAmino;
-    data?: string;
+    data: string;
 }
 export interface QueryCodeResponseAminoMsg {
     type: "wasm/QueryCodeResponse";

@@ -94,11 +94,11 @@ export const Params = {
   },
   toAmino(message: Params): ParamsAmino {
     const obj: any = {};
-    obj.max_supply = message.maxSupply;
+    obj.max_supply = message.maxSupply === "" ? undefined : message.maxSupply;
     if (message.excludeCirculatingAddr) {
       obj.exclude_circulating_addr = message.excludeCirculatingAddr.map(e => e);
     } else {
-      obj.exclude_circulating_addr = [];
+      obj.exclude_circulating_addr = message.excludeCirculatingAddr;
     }
     return obj;
   },

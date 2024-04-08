@@ -320,15 +320,15 @@ export interface LogAmino {
     /** data which is supplied by the contract, usually ABI-encoded */
     data?: string;
     /** block_number of the block in which the transaction was included */
-    block_number?: string;
+    block_number: string;
     /** tx_hash is the transaction hash */
-    tx_hash?: string;
+    tx_hash: string;
     /** tx_index of the transaction in the block */
-    tx_index?: string;
+    tx_index: string;
     /** block_hash of the block in which the transaction was included */
-    block_hash?: string;
+    block_hash: string;
     /** index of the log in the block */
-    index?: string;
+    index: string;
     /**
      * removed is true if this log was reverted due to a chain
      * reorganisation. You must pay attention to this field if you receive logs
@@ -436,7 +436,7 @@ export interface AccessTupleAmino {
     /** address is a hex formatted ethereum address */
     address?: string;
     /** storage_keys are hex formatted hashes of the storage keys */
-    storage_keys?: string[];
+    storage_keys: string[];
 }
 export interface AccessTupleAminoMsg {
     type: "/ethermint.evm.v1.AccessTuple";
@@ -491,9 +491,9 @@ export interface TraceConfigAmino {
     /** reexec defines the number of blocks the tracer is willing to go back */
     reexec?: string;
     /** disable_stack switches stack capture */
-    disable_stack?: boolean;
+    disable_stack: boolean;
     /** disable_storage switches storage capture */
-    disable_storage?: boolean;
+    disable_storage: boolean;
     /** debug can be used to print output during capture end */
     debug?: boolean;
     /** limit defines the maximum length of output, but zero means unlimited */
@@ -501,11 +501,11 @@ export interface TraceConfigAmino {
     /** overrides can be used to execute a trace using future fork rules */
     overrides?: ChainConfigAmino;
     /** enable_memory switches memory capture */
-    enable_memory?: boolean;
+    enable_memory: boolean;
     /** enable_return_data switches the capture of return data */
-    enable_return_data?: boolean;
+    enable_return_data: boolean;
     /** tracer_json_config configures the tracer using a JSON string */
-    tracer_json_config?: string;
+    tracer_json_config: string;
 }
 export interface TraceConfigAminoMsg {
     type: "/ethermint.evm.v1.TraceConfig";

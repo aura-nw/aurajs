@@ -205,8 +205,8 @@ export const EventRegisterPair = {
   },
   toAmino(message: EventRegisterPair): EventRegisterPairAmino {
     const obj: any = {};
-    obj.denom = message.denom;
-    obj.erc20_address = message.erc20Address;
+    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.erc20_address = message.erc20Address === "" ? undefined : message.erc20Address;
     return obj;
   },
   fromAminoMsg(object: EventRegisterPairAminoMsg): EventRegisterPair {
@@ -292,8 +292,8 @@ export const EventToggleTokenConversion = {
   },
   toAmino(message: EventToggleTokenConversion): EventToggleTokenConversionAmino {
     const obj: any = {};
-    obj.denom = message.denom;
-    obj.erc20_address = message.erc20Address;
+    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.erc20_address = message.erc20Address === "" ? undefined : message.erc20Address;
     return obj;
   },
   fromAminoMsg(object: EventToggleTokenConversionAminoMsg): EventToggleTokenConversion {
@@ -418,11 +418,11 @@ export const EventConvertCoin = {
   },
   toAmino(message: EventConvertCoin): EventConvertCoinAmino {
     const obj: any = {};
-    obj.sender = message.sender;
-    obj.receiver = message.receiver;
-    obj.amount = message.amount;
-    obj.denom = message.denom;
-    obj.erc20_address = message.erc20Address;
+    obj.sender = message.sender === "" ? undefined : message.sender;
+    obj.receiver = message.receiver === "" ? undefined : message.receiver;
+    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.erc20_address = message.erc20Address === "" ? undefined : message.erc20Address;
     return obj;
   },
   fromAminoMsg(object: EventConvertCoinAminoMsg): EventConvertCoin {
@@ -547,11 +547,11 @@ export const EventConvertERC20 = {
   },
   toAmino(message: EventConvertERC20): EventConvertERC20Amino {
     const obj: any = {};
-    obj.sender = message.sender;
-    obj.receiver = message.receiver;
-    obj.amount = message.amount;
-    obj.denom = message.denom;
-    obj.contract_address = message.contractAddress;
+    obj.sender = message.sender === "" ? undefined : message.sender;
+    obj.receiver = message.receiver === "" ? undefined : message.receiver;
+    obj.amount = message.amount === "" ? undefined : message.amount;
+    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
     return obj;
   },
   fromAminoMsg(object: EventConvertERC20AminoMsg): EventConvertERC20 {

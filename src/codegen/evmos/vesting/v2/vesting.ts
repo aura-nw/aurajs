@@ -238,17 +238,17 @@ export const ClawbackVestingAccount = {
   toAmino(message: ClawbackVestingAccount): ClawbackVestingAccountAmino {
     const obj: any = {};
     obj.base_vesting_account = message.baseVestingAccount ? BaseVestingAccount.toAmino(message.baseVestingAccount) : undefined;
-    obj.funder_address = message.funderAddress;
+    obj.funder_address = message.funderAddress === "" ? undefined : message.funderAddress;
     obj.start_time = message.startTime ? Timestamp.toAmino(toTimestamp(message.startTime)) : undefined;
     if (message.lockupPeriods) {
       obj.lockup_periods = message.lockupPeriods.map(e => e ? Period.toAmino(e) : undefined);
     } else {
-      obj.lockup_periods = [];
+      obj.lockup_periods = message.lockupPeriods;
     }
     if (message.vestingPeriods) {
       obj.vesting_periods = message.vestingPeriods.map(e => e ? Period.toAmino(e) : undefined);
     } else {
-      obj.vesting_periods = [];
+      obj.vesting_periods = message.vestingPeriods;
     }
     return obj;
   },
@@ -361,10 +361,10 @@ export const ClawbackProposal = {
   },
   toAmino(message: ClawbackProposal): ClawbackProposalAmino {
     const obj: any = {};
-    obj.title = message.title;
-    obj.description = message.description;
-    obj.address = message.address;
-    obj.destination_address = message.destinationAddress;
+    obj.title = message.title === "" ? undefined : message.title;
+    obj.description = message.description === "" ? undefined : message.description;
+    obj.address = message.address === "" ? undefined : message.address;
+    obj.destination_address = message.destinationAddress === "" ? undefined : message.destinationAddress;
     return obj;
   },
   fromAminoMsg(object: ClawbackProposalAminoMsg): ClawbackProposal {

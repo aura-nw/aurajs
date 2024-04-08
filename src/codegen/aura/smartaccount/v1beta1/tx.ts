@@ -195,10 +195,10 @@ export const MsgRecover = {
   },
   toAmino(message: MsgRecover): MsgRecoverAmino {
     const obj: any = {};
-    obj.creator = message.creator;
-    obj.address = message.address;
+    obj.creator = message.creator === "" ? undefined : message.creator;
+    obj.address = message.address === "" ? undefined : message.address;
     obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
-    obj.credentials = message.credentials;
+    obj.credentials = message.credentials === "" ? undefined : message.credentials;
     return obj;
   },
   fromAminoMsg(object: MsgRecoverAminoMsg): MsgRecover {
@@ -380,8 +380,8 @@ export const MsgActivateAccount = {
   },
   toAmino(message: MsgActivateAccount): MsgActivateAccountAmino {
     const obj: any = {};
-    obj.account_address = message.accountAddress;
-    obj.code_id = message.codeId ? message.codeId.toString() : undefined;
+    obj.account_address = message.accountAddress === "" ? undefined : message.accountAddress;
+    obj.code_id = !message.codeId.isZero() ? message.codeId.toString() : undefined;
     obj.salt = message.salt ? base64FromBytes(message.salt) : undefined;
     obj.init_msg = message.initMsg ? base64FromBytes(message.initMsg) : undefined;
     obj.public_key = message.publicKey ? Any.toAmino(message.publicKey) : undefined;
@@ -457,7 +457,7 @@ export const MsgActivateAccountResponse = {
   },
   toAmino(message: MsgActivateAccountResponse): MsgActivateAccountResponseAmino {
     const obj: any = {};
-    obj.address = message.address;
+    obj.address = message.address === "" ? undefined : message.address;
     return obj;
   },
   fromAminoMsg(object: MsgActivateAccountResponseAminoMsg): MsgActivateAccountResponse {

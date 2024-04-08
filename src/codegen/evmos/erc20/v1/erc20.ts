@@ -336,16 +336,16 @@ export const TokenPair = {
       message.enabled = object.enabled;
     }
     if (object.contract_owner !== undefined && object.contract_owner !== null) {
-      message.contractOwner = ownerFromJSON(object.contract_owner);
+      message.contractOwner = object.contract_owner;
     }
     return message;
   },
   toAmino(message: TokenPair): TokenPairAmino {
     const obj: any = {};
-    obj.erc20_address = message.erc20Address;
-    obj.denom = message.denom;
-    obj.enabled = message.enabled;
-    obj.contract_owner = ownerToJSON(message.contractOwner);
+    obj.erc20_address = message.erc20Address === "" ? undefined : message.erc20Address;
+    obj.denom = message.denom === "" ? undefined : message.denom;
+    obj.enabled = message.enabled === false ? undefined : message.enabled;
+    obj.contract_owner = message.contractOwner === 0 ? undefined : message.contractOwner;
     return obj;
   },
   fromAminoMsg(object: TokenPairAminoMsg): TokenPair {
@@ -446,12 +446,12 @@ export const RegisterCoinProposal = {
   },
   toAmino(message: RegisterCoinProposal): RegisterCoinProposalAmino {
     const obj: any = {};
-    obj.title = message.title;
-    obj.description = message.description;
+    obj.title = message.title === "" ? undefined : message.title;
+    obj.description = message.description === "" ? undefined : message.description;
     if (message.metadata) {
       obj.metadata = message.metadata.map(e => e ? Metadata.toAmino(e) : undefined);
     } else {
-      obj.metadata = [];
+      obj.metadata = message.metadata;
     }
     return obj;
   },
@@ -553,12 +553,12 @@ export const RegisterERC20Proposal = {
   },
   toAmino(message: RegisterERC20Proposal): RegisterERC20ProposalAmino {
     const obj: any = {};
-    obj.title = message.title;
-    obj.description = message.description;
+    obj.title = message.title === "" ? undefined : message.title;
+    obj.description = message.description === "" ? undefined : message.description;
     if (message.erc20addresses) {
       obj.erc20addresses = message.erc20addresses.map(e => e);
     } else {
-      obj.erc20addresses = [];
+      obj.erc20addresses = message.erc20addresses;
     }
     return obj;
   },
@@ -658,9 +658,9 @@ export const ToggleTokenConversionProposal = {
   },
   toAmino(message: ToggleTokenConversionProposal): ToggleTokenConversionProposalAmino {
     const obj: any = {};
-    obj.title = message.title;
-    obj.description = message.description;
-    obj.token = message.token;
+    obj.title = message.title === "" ? undefined : message.title;
+    obj.description = message.description === "" ? undefined : message.description;
+    obj.token = message.token === "" ? undefined : message.token;
     return obj;
   },
   fromAminoMsg(object: ToggleTokenConversionProposalAminoMsg): ToggleTokenConversionProposal {
@@ -738,7 +738,7 @@ export const ProposalMetadata = {
     if (message.metadata) {
       obj.metadata = message.metadata.map(e => e ? Metadata.toAmino(e) : undefined);
     } else {
-      obj.metadata = [];
+      obj.metadata = message.metadata;
     }
     return obj;
   },

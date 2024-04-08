@@ -334,13 +334,13 @@ export const MsgRegisterRevenue = {
   },
   toAmino(message: MsgRegisterRevenue): MsgRegisterRevenueAmino {
     const obj: any = {};
-    obj.contract_address = message.contractAddress;
-    obj.deployer_address = message.deployerAddress;
-    obj.withdrawer_address = message.withdrawerAddress;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
+    obj.deployer_address = message.deployerAddress === "" ? undefined : message.deployerAddress;
+    obj.withdrawer_address = message.withdrawerAddress === "" ? undefined : message.withdrawerAddress;
     if (message.nonces) {
       obj.nonces = message.nonces.map(e => e);
     } else {
-      obj.nonces = [];
+      obj.nonces = message.nonces;
     }
     return obj;
   },
@@ -497,9 +497,9 @@ export const MsgUpdateRevenue = {
   },
   toAmino(message: MsgUpdateRevenue): MsgUpdateRevenueAmino {
     const obj: any = {};
-    obj.contract_address = message.contractAddress;
-    obj.deployer_address = message.deployerAddress;
-    obj.withdrawer_address = message.withdrawerAddress;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
+    obj.deployer_address = message.deployerAddress === "" ? undefined : message.deployerAddress;
+    obj.withdrawer_address = message.withdrawerAddress === "" ? undefined : message.withdrawerAddress;
     return obj;
   },
   fromAminoMsg(object: MsgUpdateRevenueAminoMsg): MsgUpdateRevenue {
@@ -642,8 +642,8 @@ export const MsgCancelRevenue = {
   },
   toAmino(message: MsgCancelRevenue): MsgCancelRevenueAmino {
     const obj: any = {};
-    obj.contract_address = message.contractAddress;
-    obj.deployer_address = message.deployerAddress;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
+    obj.deployer_address = message.deployerAddress === "" ? undefined : message.deployerAddress;
     return obj;
   },
   fromAminoMsg(object: MsgCancelRevenueAminoMsg): MsgCancelRevenue {
@@ -786,7 +786,7 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority;
+    obj.authority = message.authority === "" ? undefined : message.authority;
     obj.params = message.params ? Params.toAmino(message.params) : undefined;
     return obj;
   },

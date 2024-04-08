@@ -175,33 +175,6 @@ export interface GrantSDKType {
     grantee: string;
     allowance?: AnySDKType;
 }
-/** AllowedContractAllowance creates allowance only for specified contract address. */
-export interface AllowedContractAllowance {
-    /** allowance can be any of basic and periodic fee allowance. */
-    allowance?: Any;
-    /** allowed_address are the addresses for which the grantee has the access. */
-    allowedAddress: string[];
-}
-export interface AllowedContractAllowanceProtoMsg {
-    typeUrl: "/cosmos.feegrant.v1beta1.AllowedContractAllowance";
-    value: Uint8Array;
-}
-/** AllowedContractAllowance creates allowance only for specified contract address. */
-export interface AllowedContractAllowanceAmino {
-    /** allowance can be any of basic and periodic fee allowance. */
-    allowance?: AnyAmino;
-    /** allowed_address are the addresses for which the grantee has the access. */
-    allowed_address?: string[];
-}
-export interface AllowedContractAllowanceAminoMsg {
-    type: "cosmos-sdk/AllowedContractAllowance";
-    value: AllowedContractAllowanceAmino;
-}
-/** AllowedContractAllowance creates allowance only for specified contract address. */
-export interface AllowedContractAllowanceSDKType {
-    allowance?: AnySDKType;
-    allowed_address: string[];
-}
 export declare const BasicAllowance: {
     typeUrl: string;
     encode(message: BasicAllowance, writer?: _m0.Writer): _m0.Writer;
@@ -261,19 +234,4 @@ export declare const Grant: {
     fromProtoMsg(message: GrantProtoMsg): Grant;
     toProto(message: Grant): Uint8Array;
     toProtoMsg(message: Grant): GrantProtoMsg;
-};
-export declare const AllowedContractAllowance: {
-    typeUrl: string;
-    encode(message: AllowedContractAllowance, writer?: _m0.Writer): _m0.Writer;
-    decode(input: _m0.Reader | Uint8Array, length?: number): AllowedContractAllowance;
-    fromJSON(object: any): AllowedContractAllowance;
-    toJSON(message: AllowedContractAllowance): unknown;
-    fromPartial(object: Partial<AllowedContractAllowance>): AllowedContractAllowance;
-    fromAmino(object: AllowedContractAllowanceAmino): AllowedContractAllowance;
-    toAmino(message: AllowedContractAllowance): AllowedContractAllowanceAmino;
-    fromAminoMsg(object: AllowedContractAllowanceAminoMsg): AllowedContractAllowance;
-    toAminoMsg(message: AllowedContractAllowance): AllowedContractAllowanceAminoMsg;
-    fromProtoMsg(message: AllowedContractAllowanceProtoMsg): AllowedContractAllowance;
-    toProto(message: AllowedContractAllowance): Uint8Array;
-    toProtoMsg(message: AllowedContractAllowance): AllowedContractAllowanceProtoMsg;
 };

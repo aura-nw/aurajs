@@ -144,7 +144,7 @@ export const GenesisState = {
     if (message.accounts) {
       obj.accounts = message.accounts.map(e => e ? GenesisAccount.toAmino(e) : undefined);
     } else {
-      obj.accounts = [];
+      obj.accounts = message.accounts;
     }
     obj.params = message.params ? Params.toAmino(message.params) : undefined;
     return obj;
@@ -247,12 +247,12 @@ export const GenesisAccount = {
   },
   toAmino(message: GenesisAccount): GenesisAccountAmino {
     const obj: any = {};
-    obj.address = message.address;
-    obj.code = message.code;
+    obj.address = message.address === "" ? undefined : message.address;
+    obj.code = message.code === "" ? undefined : message.code;
     if (message.storage) {
       obj.storage = message.storage.map(e => e ? State.toAmino(e) : undefined);
     } else {
-      obj.storage = [];
+      obj.storage = message.storage;
     }
     return obj;
   },

@@ -346,8 +346,8 @@ export const RemoteSignerError = {
   },
   toAmino(message: RemoteSignerError): RemoteSignerErrorAmino {
     const obj: any = {};
-    obj.code = message.code;
-    obj.description = message.description;
+    obj.code = message.code === 0 ? undefined : message.code;
+    obj.description = message.description === "" ? undefined : message.description;
     return obj;
   },
   fromAminoMsg(object: RemoteSignerErrorAminoMsg): RemoteSignerError {
@@ -420,7 +420,7 @@ export const PubKeyRequest = {
   },
   toAmino(message: PubKeyRequest): PubKeyRequestAmino {
     const obj: any = {};
-    obj.chain_id = message.chainId;
+    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
     return obj;
   },
   fromAminoMsg(object: PubKeyRequestAminoMsg): PubKeyRequest {
@@ -594,7 +594,7 @@ export const SignVoteRequest = {
   toAmino(message: SignVoteRequest): SignVoteRequestAmino {
     const obj: any = {};
     obj.vote = message.vote ? Vote.toAmino(message.vote) : undefined;
-    obj.chain_id = message.chainId;
+    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
     return obj;
   },
   fromAminoMsg(object: SignVoteRequestAminoMsg): SignVoteRequest {
@@ -768,7 +768,7 @@ export const SignProposalRequest = {
   toAmino(message: SignProposalRequest): SignProposalRequestAmino {
     const obj: any = {};
     obj.proposal = message.proposal ? Proposal.toAmino(message.proposal) : undefined;
-    obj.chain_id = message.chainId;
+    obj.chain_id = message.chainId === "" ? undefined : message.chainId;
     return obj;
   },
   fromAminoMsg(object: SignProposalRequestAminoMsg): SignProposalRequest {

@@ -236,9 +236,9 @@ export const EventRegisterRevenue = {
   },
   toAmino(message: EventRegisterRevenue): EventRegisterRevenueAmino {
     const obj: any = {};
-    obj.deployer_address = message.deployerAddress;
-    obj.contract_address = message.contractAddress;
-    obj.effective_withdrawer = message.effectiveWithdrawer;
+    obj.deployer_address = message.deployerAddress === "" ? undefined : message.deployerAddress;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
+    obj.effective_withdrawer = message.effectiveWithdrawer === "" ? undefined : message.effectiveWithdrawer;
     return obj;
   },
   fromAminoMsg(object: EventRegisterRevenueAminoMsg): EventRegisterRevenue {
@@ -337,9 +337,9 @@ export const EventUpdateRevenue = {
   },
   toAmino(message: EventUpdateRevenue): EventUpdateRevenueAmino {
     const obj: any = {};
-    obj.contract_address = message.contractAddress;
-    obj.deployer_address = message.deployerAddress;
-    obj.withdrawer_address = message.withdrawerAddress;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
+    obj.deployer_address = message.deployerAddress === "" ? undefined : message.deployerAddress;
+    obj.withdrawer_address = message.withdrawerAddress === "" ? undefined : message.withdrawerAddress;
     return obj;
   },
   fromAminoMsg(object: EventUpdateRevenueAminoMsg): EventUpdateRevenue {
@@ -425,8 +425,8 @@ export const EventCancelRevenue = {
   },
   toAmino(message: EventCancelRevenue): EventCancelRevenueAmino {
     const obj: any = {};
-    obj.deployer_address = message.deployerAddress;
-    obj.contract_address = message.contractAddress;
+    obj.deployer_address = message.deployerAddress === "" ? undefined : message.deployerAddress;
+    obj.contract_address = message.contractAddress === "" ? undefined : message.contractAddress;
     return obj;
   },
   fromAminoMsg(object: EventCancelRevenueAminoMsg): EventCancelRevenue {
@@ -538,10 +538,10 @@ export const EventDistributeRevenue = {
   },
   toAmino(message: EventDistributeRevenue): EventDistributeRevenueAmino {
     const obj: any = {};
-    obj.sender = message.sender;
-    obj.contract = message.contract;
-    obj.withdrawer_address = message.withdrawerAddress;
-    obj.amount = message.amount;
+    obj.sender = message.sender === "" ? undefined : message.sender;
+    obj.contract = message.contract === "" ? undefined : message.contract;
+    obj.withdrawer_address = message.withdrawerAddress === "" ? undefined : message.withdrawerAddress;
+    obj.amount = message.amount === "" ? undefined : message.amount;
     return obj;
   },
   fromAminoMsg(object: EventDistributeRevenueAminoMsg): EventDistributeRevenue {

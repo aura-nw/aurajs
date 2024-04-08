@@ -140,10 +140,10 @@ export const Equivocation = {
   },
   toAmino(message: Equivocation): EquivocationAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
     obj.time = message.time ? Timestamp.toAmino(toTimestamp(message.time)) : new Date();
-    obj.power = message.power ? message.power.toString() : undefined;
-    obj.consensus_address = message.consensusAddress;
+    obj.power = !message.power.isZero() ? message.power.toString() : undefined;
+    obj.consensus_address = message.consensusAddress === "" ? undefined : message.consensusAddress;
     return obj;
   },
   fromAminoMsg(object: EquivocationAminoMsg): Equivocation {

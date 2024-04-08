@@ -129,8 +129,8 @@ export const CodeID = {
   },
   toAmino(message: CodeID): CodeIDAmino {
     const obj: any = {};
-    obj.code_id = message.codeId ? message.codeId.toString() : undefined;
-    obj.status = message.status;
+    obj.code_id = !message.codeId.isZero() ? message.codeId.toString() : undefined;
+    obj.status = message.status === false ? undefined : message.status;
     return obj;
   },
   fromAminoMsg(object: CodeIDAminoMsg): CodeID {
@@ -236,14 +236,14 @@ export const Params = {
     if (message.whitelistCodeId) {
       obj.whitelist_code_id = message.whitelistCodeId.map(e => e ? CodeID.toAmino(e) : undefined);
     } else {
-      obj.whitelist_code_id = [];
+      obj.whitelist_code_id = message.whitelistCodeId;
     }
     if (message.disableMsgsList) {
       obj.disable_msgs_list = message.disableMsgsList.map(e => e);
     } else {
-      obj.disable_msgs_list = [];
+      obj.disable_msgs_list = message.disableMsgsList;
     }
-    obj.max_gas_execute = message.maxGasExecute ? message.maxGasExecute.toString() : undefined;
+    obj.max_gas_execute = !message.maxGasExecute.isZero() ? message.maxGasExecute.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: ParamsAminoMsg): Params {

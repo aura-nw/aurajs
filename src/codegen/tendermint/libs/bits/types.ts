@@ -98,11 +98,11 @@ export const BitArray = {
   },
   toAmino(message: BitArray): BitArrayAmino {
     const obj: any = {};
-    obj.bits = message.bits ? message.bits.toString() : undefined;
+    obj.bits = !message.bits.isZero() ? message.bits.toString() : undefined;
     if (message.elems) {
       obj.elems = message.elems.map(e => e);
     } else {
-      obj.elems = [];
+      obj.elems = message.elems;
     }
     return obj;
   },

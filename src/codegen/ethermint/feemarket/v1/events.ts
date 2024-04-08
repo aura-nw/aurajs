@@ -103,7 +103,7 @@ export const EventFeeMarket = {
   },
   toAmino(message: EventFeeMarket): EventFeeMarketAmino {
     const obj: any = {};
-    obj.base_fee = message.baseFee;
+    obj.base_fee = message.baseFee === "" ? undefined : message.baseFee;
     return obj;
   },
   fromAminoMsg(object: EventFeeMarketAminoMsg): EventFeeMarket {
@@ -189,8 +189,8 @@ export const EventBlockGas = {
   },
   toAmino(message: EventBlockGas): EventBlockGasAmino {
     const obj: any = {};
-    obj.height = message.height;
-    obj.amount = message.amount;
+    obj.height = message.height === "" ? undefined : message.height;
+    obj.amount = message.amount === "" ? undefined : message.amount;
     return obj;
   },
   fromAminoMsg(object: EventBlockGasAminoMsg): EventBlockGas {

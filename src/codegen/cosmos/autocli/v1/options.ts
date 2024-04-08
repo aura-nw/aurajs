@@ -535,7 +535,7 @@ export const ServiceCommandDescriptor_SubCommandsEntry = {
   },
   toAmino(message: ServiceCommandDescriptor_SubCommandsEntry): ServiceCommandDescriptor_SubCommandsEntryAmino {
     const obj: any = {};
-    obj.key = message.key;
+    obj.key = message.key === "" ? undefined : message.key;
     obj.value = message.value ? ServiceCommandDescriptor.toAmino(message.value) : undefined;
     return obj;
   },
@@ -659,11 +659,11 @@ export const ServiceCommandDescriptor = {
   },
   toAmino(message: ServiceCommandDescriptor): ServiceCommandDescriptorAmino {
     const obj: any = {};
-    obj.service = message.service;
+    obj.service = message.service === "" ? undefined : message.service;
     if (message.rpcCommandOptions) {
       obj.rpc_command_options = message.rpcCommandOptions.map(e => e ? RpcCommandOptions.toAmino(e) : undefined);
     } else {
-      obj.rpc_command_options = [];
+      obj.rpc_command_options = message.rpcCommandOptions;
     }
     obj.sub_commands = {};
     if (message.subCommands) {
@@ -761,7 +761,7 @@ export const RpcCommandOptions_FlagOptionsEntry = {
   },
   toAmino(message: RpcCommandOptions_FlagOptionsEntry): RpcCommandOptions_FlagOptionsEntryAmino {
     const obj: any = {};
-    obj.key = message.key;
+    obj.key = message.key === "" ? undefined : message.key;
     obj.value = message.value ? FlagOptions.toAmino(message.value) : undefined;
     return obj;
   },
@@ -1006,23 +1006,23 @@ export const RpcCommandOptions = {
   },
   toAmino(message: RpcCommandOptions): RpcCommandOptionsAmino {
     const obj: any = {};
-    obj.rpc_method = message.rpcMethod;
-    obj.use = message.use;
-    obj.long = message.long;
-    obj.short = message.short;
-    obj.example = message.example;
+    obj.rpc_method = message.rpcMethod === "" ? undefined : message.rpcMethod;
+    obj.use = message.use === "" ? undefined : message.use;
+    obj.long = message.long === "" ? undefined : message.long;
+    obj.short = message.short === "" ? undefined : message.short;
+    obj.example = message.example === "" ? undefined : message.example;
     if (message.alias) {
       obj.alias = message.alias.map(e => e);
     } else {
-      obj.alias = [];
+      obj.alias = message.alias;
     }
     if (message.suggestFor) {
       obj.suggest_for = message.suggestFor.map(e => e);
     } else {
-      obj.suggest_for = [];
+      obj.suggest_for = message.suggestFor;
     }
-    obj.deprecated = message.deprecated;
-    obj.version = message.version;
+    obj.deprecated = message.deprecated === "" ? undefined : message.deprecated;
+    obj.version = message.version === "" ? undefined : message.version;
     obj.flag_options = {};
     if (message.flagOptions) {
       Object.entries(message.flagOptions).forEach(([k, v]) => {
@@ -1032,9 +1032,9 @@ export const RpcCommandOptions = {
     if (message.positionalArgs) {
       obj.positional_args = message.positionalArgs.map(e => e ? PositionalArgDescriptor.toAmino(e) : undefined);
     } else {
-      obj.positional_args = [];
+      obj.positional_args = message.positionalArgs;
     }
-    obj.skip = message.skip;
+    obj.skip = message.skip === false ? undefined : message.skip;
     return obj;
   },
   fromAminoMsg(object: RpcCommandOptionsAminoMsg): RpcCommandOptions {
@@ -1204,14 +1204,14 @@ export const FlagOptions = {
   },
   toAmino(message: FlagOptions): FlagOptionsAmino {
     const obj: any = {};
-    obj.name = message.name;
-    obj.shorthand = message.shorthand;
-    obj.usage = message.usage;
-    obj.default_value = message.defaultValue;
-    obj.no_opt_default_value = message.noOptDefaultValue;
-    obj.deprecated = message.deprecated;
-    obj.shorthand_deprecated = message.shorthandDeprecated;
-    obj.hidden = message.hidden;
+    obj.name = message.name === "" ? undefined : message.name;
+    obj.shorthand = message.shorthand === "" ? undefined : message.shorthand;
+    obj.usage = message.usage === "" ? undefined : message.usage;
+    obj.default_value = message.defaultValue === "" ? undefined : message.defaultValue;
+    obj.no_opt_default_value = message.noOptDefaultValue === "" ? undefined : message.noOptDefaultValue;
+    obj.deprecated = message.deprecated === "" ? undefined : message.deprecated;
+    obj.shorthand_deprecated = message.shorthandDeprecated === "" ? undefined : message.shorthandDeprecated;
+    obj.hidden = message.hidden === false ? undefined : message.hidden;
     return obj;
   },
   fromAminoMsg(object: FlagOptionsAminoMsg): FlagOptions {
@@ -1303,8 +1303,8 @@ export const PositionalArgDescriptor = {
   },
   toAmino(message: PositionalArgDescriptor): PositionalArgDescriptorAmino {
     const obj: any = {};
-    obj.proto_field = message.protoField;
-    obj.varargs = message.varargs;
+    obj.proto_field = message.protoField === "" ? undefined : message.protoField;
+    obj.varargs = message.varargs === false ? undefined : message.varargs;
     return obj;
   },
   fromAminoMsg(object: PositionalArgDescriptorAminoMsg): PositionalArgDescriptor {

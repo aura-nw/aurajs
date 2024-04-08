@@ -192,7 +192,7 @@ export const AppOptionsResponse_ModuleOptionsEntry = {
   },
   toAmino(message: AppOptionsResponse_ModuleOptionsEntry): AppOptionsResponse_ModuleOptionsEntryAmino {
     const obj: any = {};
-    obj.key = message.key;
+    obj.key = message.key === "" ? undefined : message.key;
     obj.value = message.value ? ModuleOptions.toAmino(message.value) : undefined;
     return obj;
   },

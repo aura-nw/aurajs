@@ -422,11 +422,11 @@ export const NewRoundStep = {
   },
   toAmino(message: NewRoundStep): NewRoundStepAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round;
-    obj.step = message.step;
-    obj.seconds_since_start_time = message.secondsSinceStartTime ? message.secondsSinceStartTime.toString() : undefined;
-    obj.last_commit_round = message.lastCommitRound;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = message.round === 0 ? undefined : message.round;
+    obj.step = message.step === 0 ? undefined : message.step;
+    obj.seconds_since_start_time = !message.secondsSinceStartTime.isZero() ? message.secondsSinceStartTime.toString() : undefined;
+    obj.last_commit_round = message.lastCommitRound === 0 ? undefined : message.lastCommitRound;
     return obj;
   },
   fromAminoMsg(object: NewRoundStepAminoMsg): NewRoundStep {
@@ -551,11 +551,11 @@ export const NewValidBlock = {
   },
   toAmino(message: NewValidBlock): NewValidBlockAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = message.round === 0 ? undefined : message.round;
     obj.block_part_set_header = message.blockPartSetHeader ? PartSetHeader.toAmino(message.blockPartSetHeader) : undefined;
     obj.block_parts = message.blockParts ? BitArray.toAmino(message.blockParts) : undefined;
-    obj.is_commit = message.isCommit;
+    obj.is_commit = message.isCommit === false ? undefined : message.isCommit;
     return obj;
   },
   fromAminoMsg(object: NewValidBlockAminoMsg): NewValidBlock {
@@ -727,8 +727,8 @@ export const ProposalPOL = {
   },
   toAmino(message: ProposalPOL): ProposalPOLAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.proposal_pol_round = message.proposalPolRound;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.proposal_pol_round = message.proposalPolRound === 0 ? undefined : message.proposalPolRound;
     obj.proposal_pol = message.proposalPol ? BitArray.toAmino(message.proposalPol) : undefined;
     return obj;
   },
@@ -828,8 +828,8 @@ export const BlockPart = {
   },
   toAmino(message: BlockPart): BlockPartAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = message.round === 0 ? undefined : message.round;
     obj.part = message.part ? Part.toAmino(message.part) : undefined;
     return obj;
   },
@@ -1006,7 +1006,7 @@ export const HasVote = {
       message.round = object.round;
     }
     if (object.type !== undefined && object.type !== null) {
-      message.type = signedMsgTypeFromJSON(object.type);
+      message.type = object.type;
     }
     if (object.index !== undefined && object.index !== null) {
       message.index = object.index;
@@ -1015,10 +1015,10 @@ export const HasVote = {
   },
   toAmino(message: HasVote): HasVoteAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round;
-    obj.type = signedMsgTypeToJSON(message.type);
-    obj.index = message.index;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = message.round === 0 ? undefined : message.round;
+    obj.type = message.type === 0 ? undefined : message.type;
+    obj.index = message.index === 0 ? undefined : message.index;
     return obj;
   },
   fromAminoMsg(object: HasVoteAminoMsg): HasVote {
@@ -1121,7 +1121,7 @@ export const VoteSetMaj23 = {
       message.round = object.round;
     }
     if (object.type !== undefined && object.type !== null) {
-      message.type = signedMsgTypeFromJSON(object.type);
+      message.type = object.type;
     }
     if (object.block_id !== undefined && object.block_id !== null) {
       message.blockId = BlockID.fromAmino(object.block_id);
@@ -1130,9 +1130,9 @@ export const VoteSetMaj23 = {
   },
   toAmino(message: VoteSetMaj23): VoteSetMaj23Amino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round;
-    obj.type = signedMsgTypeToJSON(message.type);
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = message.round === 0 ? undefined : message.round;
+    obj.type = message.type === 0 ? undefined : message.type;
     obj.block_id = message.blockId ? BlockID.toAmino(message.blockId) : undefined;
     return obj;
   },
@@ -1246,7 +1246,7 @@ export const VoteSetBits = {
       message.round = object.round;
     }
     if (object.type !== undefined && object.type !== null) {
-      message.type = signedMsgTypeFromJSON(object.type);
+      message.type = object.type;
     }
     if (object.block_id !== undefined && object.block_id !== null) {
       message.blockId = BlockID.fromAmino(object.block_id);
@@ -1258,9 +1258,9 @@ export const VoteSetBits = {
   },
   toAmino(message: VoteSetBits): VoteSetBitsAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.round = message.round;
-    obj.type = signedMsgTypeToJSON(message.type);
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.round = message.round === 0 ? undefined : message.round;
+    obj.type = message.type === 0 ? undefined : message.type;
     obj.block_id = message.blockId ? BlockID.toAmino(message.blockId) : undefined;
     obj.votes = message.votes ? BitArray.toAmino(message.votes) : undefined;
     return obj;

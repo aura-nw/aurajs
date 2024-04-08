@@ -94,7 +94,7 @@ export const GenesisState = {
   toAmino(message: GenesisState): GenesisStateAmino {
     const obj: any = {};
     obj.params = message.params ? Params.toAmino(message.params) : undefined;
-    obj.smart_account_id = message.smartAccountId ? message.smartAccountId.toString() : undefined;
+    obj.smart_account_id = !message.smartAccountId.isZero() ? message.smartAccountId.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: GenesisStateAminoMsg): GenesisState {

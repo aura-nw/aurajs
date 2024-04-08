@@ -202,13 +202,13 @@ export const TxResult = {
   },
   toAmino(message: TxResult): TxResultAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.tx_index = message.txIndex;
-    obj.msg_index = message.msgIndex;
-    obj.eth_tx_index = message.ethTxIndex;
-    obj.failed = message.failed;
-    obj.gas_used = message.gasUsed ? message.gasUsed.toString() : undefined;
-    obj.cumulative_gas_used = message.cumulativeGasUsed ? message.cumulativeGasUsed.toString() : undefined;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.tx_index = message.txIndex === 0 ? undefined : message.txIndex;
+    obj.msg_index = message.msgIndex === 0 ? undefined : message.msgIndex;
+    obj.eth_tx_index = message.ethTxIndex === 0 ? undefined : message.ethTxIndex;
+    obj.failed = message.failed === false ? undefined : message.failed;
+    obj.gas_used = !message.gasUsed.isZero() ? message.gasUsed.toString() : undefined;
+    obj.cumulative_gas_used = !message.cumulativeGasUsed.isZero() ? message.cumulativeGasUsed.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: TxResultAminoMsg): TxResult {

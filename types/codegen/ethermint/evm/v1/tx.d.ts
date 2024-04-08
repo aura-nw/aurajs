@@ -26,7 +26,7 @@ export interface MsgEthereumTxAmino {
     /** data is inner transaction data of the Ethereum transaction */
     data?: AnyAmino;
     /** size is the encoded storage size of the transaction (DEPRECATED) */
-    size?: number;
+    size: number;
     /** hash of the transaction in hex format */
     hash?: string;
     /**
@@ -153,7 +153,7 @@ export interface AccessListTxProtoMsg {
 /** AccessListTx is the data of EIP-2930 access list transactions. */
 export interface AccessListTxAmino {
     /** chain_id of the destination EVM chain */
-    chain_id?: string;
+    chain_id: string;
     /** nonce corresponds to the account nonce (transaction sequence). */
     nonce?: string;
     /** gas_price defines the value for each gas unit */
@@ -167,7 +167,7 @@ export interface AccessListTxAmino {
     /** data is the data payload bytes of the transaction. */
     data?: string;
     /** accesses is an array of access tuples */
-    accesses?: AccessTupleAmino[];
+    accesses: AccessTupleAmino[];
     /** v defines the signature value */
     v?: string;
     /** r defines the signature value */
@@ -227,7 +227,7 @@ export interface DynamicFeeTxProtoMsg {
 /** DynamicFeeTx is the data of EIP-1559 dynamic fee transactions. */
 export interface DynamicFeeTxAmino {
     /** chain_id of the destination EVM chain */
-    chain_id?: string;
+    chain_id: string;
     /** nonce corresponds to the account nonce (transaction sequence). */
     nonce?: string;
     /** gas_tip_cap defines the max value for the gas tip */
@@ -243,7 +243,7 @@ export interface DynamicFeeTxAmino {
     /** data is the data payload bytes of the transaction. */
     data?: string;
     /** accesses is an array of access tuples */
-    accesses?: AccessTupleAmino[];
+    accesses: AccessTupleAmino[];
     /** v defines the signature value */
     v?: string;
     /** r defines the signature value */

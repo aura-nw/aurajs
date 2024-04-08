@@ -26,7 +26,7 @@ export interface MsgEthereumTxAmino {
   /** data is inner transaction data of the Ethereum transaction */
   data?: AnyAmino;
   /** size is the encoded storage size of the transaction (DEPRECATED) */
-  size?: number;
+  size: number;
   /** hash of the transaction in hex format */
   hash?: string;
   /**
@@ -153,7 +153,7 @@ export interface AccessListTxProtoMsg {
 /** AccessListTx is the data of EIP-2930 access list transactions. */
 export interface AccessListTxAmino {
   /** chain_id of the destination EVM chain */
-  chain_id?: string;
+  chain_id: string;
   /** nonce corresponds to the account nonce (transaction sequence). */
   nonce?: string;
   /** gas_price defines the value for each gas unit */
@@ -167,7 +167,7 @@ export interface AccessListTxAmino {
   /** data is the data payload bytes of the transaction. */
   data?: string;
   /** accesses is an array of access tuples */
-  accesses?: AccessTupleAmino[];
+  accesses: AccessTupleAmino[];
   /** v defines the signature value */
   v?: string;
   /** r defines the signature value */
@@ -227,7 +227,7 @@ export interface DynamicFeeTxProtoMsg {
 /** DynamicFeeTx is the data of EIP-1559 dynamic fee transactions. */
 export interface DynamicFeeTxAmino {
   /** chain_id of the destination EVM chain */
-  chain_id?: string;
+  chain_id: string;
   /** nonce corresponds to the account nonce (transaction sequence). */
   nonce?: string;
   /** gas_tip_cap defines the max value for the gas tip */
@@ -243,7 +243,7 @@ export interface DynamicFeeTxAmino {
   /** data is the data payload bytes of the transaction. */
   data?: string;
   /** accesses is an array of access tuples */
-  accesses?: AccessTupleAmino[];
+  accesses: AccessTupleAmino[];
   /** v defines the signature value */
   v?: string;
   /** r defines the signature value */
@@ -496,9 +496,9 @@ export const MsgEthereumTx = {
   toAmino(message: MsgEthereumTx): MsgEthereumTxAmino {
     const obj: any = {};
     obj.data = message.data ? Any.toAmino(message.data) : undefined;
-    obj.size = message.size;
-    obj.hash = message.hash;
-    obj.from = message.from;
+    obj.size = message.size ?? 0;
+    obj.hash = message.hash === "" ? undefined : message.hash;
+    obj.from = message.from === "" ? undefined : message.from;
     return obj;
   },
   fromAminoMsg(object: MsgEthereumTxAminoMsg): MsgEthereumTx {
@@ -675,11 +675,11 @@ export const LegacyTx = {
   },
   toAmino(message: LegacyTx): LegacyTxAmino {
     const obj: any = {};
-    obj.nonce = message.nonce ? message.nonce.toString() : undefined;
-    obj.gas_price = message.gasPrice;
-    obj.gas = message.gas ? message.gas.toString() : undefined;
-    obj.to = message.to;
-    obj.value = message.value;
+    obj.nonce = !message.nonce.isZero() ? message.nonce.toString() : undefined;
+    obj.gas_price = message.gasPrice === "" ? undefined : message.gasPrice;
+    obj.gas = !message.gas.isZero() ? message.gas.toString() : undefined;
+    obj.to = message.to === "" ? undefined : message.to;
+    obj.value = message.value === "" ? undefined : message.value;
     obj.data = message.data ? base64FromBytes(message.data) : undefined;
     obj.v = message.v ? base64FromBytes(message.v) : undefined;
     obj.r = message.r ? base64FromBytes(message.r) : undefined;
@@ -888,17 +888,17 @@ export const AccessListTx = {
   },
   toAmino(message: AccessListTx): AccessListTxAmino {
     const obj: any = {};
-    obj.chain_id = message.chainId;
-    obj.nonce = message.nonce ? message.nonce.toString() : undefined;
-    obj.gas_price = message.gasPrice;
-    obj.gas = message.gas ? message.gas.toString() : undefined;
-    obj.to = message.to;
-    obj.value = message.value;
+    obj.chain_id = message.chainId ?? "";
+    obj.nonce = !message.nonce.isZero() ? message.nonce.toString() : undefined;
+    obj.gas_price = message.gasPrice === "" ? undefined : message.gasPrice;
+    obj.gas = !message.gas.isZero() ? message.gas.toString() : undefined;
+    obj.to = message.to === "" ? undefined : message.to;
+    obj.value = message.value === "" ? undefined : message.value;
     obj.data = message.data ? base64FromBytes(message.data) : undefined;
     if (message.accesses) {
       obj.accesses = message.accesses.map(e => e ? AccessTuple.toAmino(e) : undefined);
     } else {
-      obj.accesses = [];
+      obj.accesses = message.accesses;
     }
     obj.v = message.v ? base64FromBytes(message.v) : undefined;
     obj.r = message.r ? base64FromBytes(message.r) : undefined;
@@ -1120,18 +1120,18 @@ export const DynamicFeeTx = {
   },
   toAmino(message: DynamicFeeTx): DynamicFeeTxAmino {
     const obj: any = {};
-    obj.chain_id = message.chainId;
-    obj.nonce = message.nonce ? message.nonce.toString() : undefined;
-    obj.gas_tip_cap = message.gasTipCap;
-    obj.gas_fee_cap = message.gasFeeCap;
-    obj.gas = message.gas ? message.gas.toString() : undefined;
-    obj.to = message.to;
-    obj.value = message.value;
+    obj.chain_id = message.chainId ?? "";
+    obj.nonce = !message.nonce.isZero() ? message.nonce.toString() : undefined;
+    obj.gas_tip_cap = message.gasTipCap === "" ? undefined : message.gasTipCap;
+    obj.gas_fee_cap = message.gasFeeCap === "" ? undefined : message.gasFeeCap;
+    obj.gas = !message.gas.isZero() ? message.gas.toString() : undefined;
+    obj.to = message.to === "" ? undefined : message.to;
+    obj.value = message.value === "" ? undefined : message.value;
     obj.data = message.data ? base64FromBytes(message.data) : undefined;
     if (message.accesses) {
       obj.accesses = message.accesses.map(e => e ? AccessTuple.toAmino(e) : undefined);
     } else {
-      obj.accesses = [];
+      obj.accesses = message.accesses;
     }
     obj.v = message.v ? base64FromBytes(message.v) : undefined;
     obj.r = message.r ? base64FromBytes(message.r) : undefined;
@@ -1319,15 +1319,15 @@ export const MsgEthereumTxResponse = {
   },
   toAmino(message: MsgEthereumTxResponse): MsgEthereumTxResponseAmino {
     const obj: any = {};
-    obj.hash = message.hash;
+    obj.hash = message.hash === "" ? undefined : message.hash;
     if (message.logs) {
       obj.logs = message.logs.map(e => e ? Log.toAmino(e) : undefined);
     } else {
-      obj.logs = [];
+      obj.logs = message.logs;
     }
     obj.ret = message.ret ? base64FromBytes(message.ret) : undefined;
-    obj.vm_error = message.vmError;
-    obj.gas_used = message.gasUsed ? message.gasUsed.toString() : undefined;
+    obj.vm_error = message.vmError === "" ? undefined : message.vmError;
+    obj.gas_used = !message.gasUsed.isZero() ? message.gasUsed.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: MsgEthereumTxResponseAminoMsg): MsgEthereumTxResponse {
@@ -1413,7 +1413,7 @@ export const MsgUpdateParams = {
   },
   toAmino(message: MsgUpdateParams): MsgUpdateParamsAmino {
     const obj: any = {};
-    obj.authority = message.authority;
+    obj.authority = message.authority === "" ? undefined : message.authority;
     obj.params = message.params ? Params.toAmino(message.params) : undefined;
     return obj;
   },

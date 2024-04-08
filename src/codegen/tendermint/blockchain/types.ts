@@ -181,7 +181,7 @@ export const BlockRequest = {
   },
   toAmino(message: BlockRequest): BlockRequestAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: BlockRequestAminoMsg): BlockRequest {
@@ -254,7 +254,7 @@ export const NoBlockResponse = {
   },
   toAmino(message: NoBlockResponse): NoBlockResponseAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: NoBlockResponseAminoMsg): NoBlockResponse {
@@ -470,8 +470,8 @@ export const StatusResponse = {
   },
   toAmino(message: StatusResponse): StatusResponseAmino {
     const obj: any = {};
-    obj.height = message.height ? message.height.toString() : undefined;
-    obj.base = message.base ? message.base.toString() : undefined;
+    obj.height = !message.height.isZero() ? message.height.toString() : undefined;
+    obj.base = !message.base.isZero() ? message.base.toString() : undefined;
     return obj;
   },
   fromAminoMsg(object: StatusResponseAminoMsg): StatusResponse {

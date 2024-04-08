@@ -105,7 +105,7 @@ export const EthAccount = {
   toAmino(message: EthAccount): EthAccountAmino {
     const obj: any = {};
     obj.base_account = message.baseAccount ? BaseAccount.toAmino(message.baseAccount) : undefined;
-    obj.code_hash = message.codeHash;
+    obj.code_hash = message.codeHash === "" ? undefined : message.codeHash;
     return obj;
   },
   fromAminoMsg(object: EthAccountAminoMsg): EthAccount {

@@ -137,7 +137,7 @@ export interface ABCIMessageLogProtoMsg {
 }
 /** ABCIMessageLog defines a structure containing an indexed tx ABCI message log. */
 export interface ABCIMessageLogAmino {
-    msg_index?: number;
+    msg_index: number;
     log?: string;
     /**
      * Events contains a slice of Event objects that were emitted during some
