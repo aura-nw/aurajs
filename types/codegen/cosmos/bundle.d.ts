@@ -2,12 +2,10 @@ import * as _49 from "./app/runtime/v1alpha1/module";
 import * as _50 from "./app/v1alpha1/config";
 import * as _51 from "./app/v1alpha1/module";
 import * as _52 from "./app/v1alpha1/query";
-import * as _53 from "./auth/module/v1/module";
 import * as _54 from "./auth/v1beta1/auth";
 import * as _55 from "./auth/v1beta1/genesis";
 import * as _56 from "./auth/v1beta1/query";
 import * as _57 from "./auth/v1beta1/tx";
-import * as _58 from "./authz/module/v1/module";
 import * as _59 from "./authz/v1beta1/authz";
 import * as _60 from "./authz/v1beta1/event";
 import * as _61 from "./authz/v1beta1/genesis";
@@ -15,7 +13,6 @@ import * as _62 from "./authz/v1beta1/query";
 import * as _63 from "./authz/v1beta1/tx";
 import * as _64 from "./autocli/v1/options";
 import * as _65 from "./autocli/v1/query";
-import * as _66 from "./bank/module/v1/module";
 import * as _67 from "./bank/v1beta1/authz";
 import * as _68 from "./bank/v1beta1/bank";
 import * as _69 from "./bank/v1beta1/genesis";
@@ -33,13 +30,10 @@ import * as _80 from "./base/store/v1beta1/listening";
 import * as _81 from "./base/tendermint/v1beta1/query";
 import * as _82 from "./base/tendermint/v1beta1/types";
 import * as _83 from "./base/v1beta1/coin";
-import * as _84 from "./capability/module/v1/module";
 import * as _85 from "./capability/v1beta1/capability";
 import * as _86 from "./capability/v1beta1/genesis";
-import * as _87 from "./consensus/module/v1/module";
 import * as _88 from "./consensus/v1/query";
 import * as _89 from "./consensus/v1/tx";
-import * as _90 from "./crisis/module/v1/module";
 import * as _91 from "./crisis/v1beta1/genesis";
 import * as _92 from "./crisis/v1beta1/tx";
 import * as _93 from "./crypto/ed25519/keys";
@@ -48,24 +42,19 @@ import * as _95 from "./crypto/keyring/v1/record";
 import * as _96 from "./crypto/multisig/keys";
 import * as _97 from "./crypto/secp256k1/keys";
 import * as _98 from "./crypto/secp256r1/keys";
-import * as _99 from "./distribution/module/v1/module";
 import * as _100 from "./distribution/v1beta1/distribution";
 import * as _101 from "./distribution/v1beta1/genesis";
 import * as _102 from "./distribution/v1beta1/query";
 import * as _103 from "./distribution/v1beta1/tx";
-import * as _104 from "./evidence/module/v1/module";
 import * as _105 from "./evidence/v1beta1/evidence";
 import * as _106 from "./evidence/v1beta1/genesis";
 import * as _107 from "./evidence/v1beta1/query";
 import * as _108 from "./evidence/v1beta1/tx";
-import * as _109 from "./feegrant/module/v1/module";
 import * as _110 from "./feegrant/v1beta1/feegrant";
 import * as _111 from "./feegrant/v1beta1/genesis";
 import * as _112 from "./feegrant/v1beta1/query";
 import * as _113 from "./feegrant/v1beta1/tx";
-import * as _114 from "./genutil/module/v1/module";
 import * as _115 from "./genutil/v1beta1/genesis";
-import * as _116 from "./gov/module/v1/module";
 import * as _117 from "./gov/v1/genesis";
 import * as _118 from "./gov/v1/gov";
 import * as _119 from "./gov/v1/query";
@@ -74,37 +63,30 @@ import * as _121 from "./gov/v1beta1/genesis";
 import * as _122 from "./gov/v1beta1/gov";
 import * as _123 from "./gov/v1beta1/query";
 import * as _124 from "./gov/v1beta1/tx";
-import * as _125 from "./group/module/v1/module";
 import * as _126 from "./group/v1/events";
 import * as _127 from "./group/v1/genesis";
 import * as _128 from "./group/v1/query";
 import * as _129 from "./group/v1/tx";
 import * as _130 from "./group/v1/types";
-import * as _131 from "./mint/module/v1/module";
 import * as _132 from "./mint/v1beta1/genesis";
 import * as _133 from "./mint/v1beta1/mint";
 import * as _134 from "./mint/v1beta1/query";
 import * as _135 from "./mint/v1beta1/tx";
-import * as _137 from "./nft/module/v1/module";
 import * as _138 from "./nft/v1beta1/event";
 import * as _139 from "./nft/v1beta1/genesis";
 import * as _140 from "./nft/v1beta1/nft";
 import * as _141 from "./nft/v1beta1/query";
 import * as _142 from "./nft/v1beta1/tx";
-import * as _143 from "./orm/module/v1alpha1/module";
 import * as _144 from "./orm/query/v1alpha1/query";
 import * as _145 from "./orm/v1/orm";
 import * as _146 from "./orm/v1alpha1/schema";
-import * as _147 from "./params/module/v1/module";
 import * as _148 from "./params/v1beta1/params";
 import * as _149 from "./params/v1beta1/query";
 import * as _151 from "./reflection/v1/reflection";
-import * as _152 from "./slashing/module/v1/module";
 import * as _153 from "./slashing/v1beta1/genesis";
 import * as _154 from "./slashing/v1beta1/query";
 import * as _155 from "./slashing/v1beta1/slashing";
 import * as _156 from "./slashing/v1beta1/tx";
-import * as _157 from "./staking/module/v1/module";
 import * as _158 from "./staking/v1beta1/authz";
 import * as _159 from "./staking/v1beta1/genesis";
 import * as _160 from "./staking/v1beta1/query";
@@ -114,11 +96,9 @@ import * as _163 from "./tx/config/v1/config";
 import * as _164 from "./tx/signing/v1beta1/signing";
 import * as _165 from "./tx/v1beta1/service";
 import * as _166 from "./tx/v1beta1/tx";
-import * as _167 from "./upgrade/module/v1/module";
 import * as _168 from "./upgrade/v1beta1/query";
 import * as _169 from "./upgrade/v1beta1/tx";
 import * as _170 from "./upgrade/v1beta1/upgrade";
-import * as _171 from "./vesting/module/v1/module";
 import * as _172 from "./vesting/v1beta1/tx";
 import * as _173 from "./vesting/v1beta1/vesting";
 import * as _174 from "./ics23/v1/proofs";
@@ -345,38 +325,7 @@ export declare namespace cosmos {
     }
     namespace auth {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _53.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _53.Module;
-                    fromJSON(object: any): _53.Module;
-                    toJSON(message: _53.Module): unknown;
-                    fromPartial(object: Partial<_53.Module>): _53.Module;
-                    fromAmino(object: _53.ModuleAmino): _53.Module;
-                    toAmino(message: _53.Module): _53.ModuleAmino;
-                    fromAminoMsg(object: _53.ModuleAminoMsg): _53.Module;
-                    toAminoMsg(message: _53.Module): _53.ModuleAminoMsg;
-                    fromProtoMsg(message: _53.ModuleProtoMsg): _53.Module;
-                    toProto(message: _53.Module): Uint8Array;
-                    toProtoMsg(message: _53.Module): _53.ModuleProtoMsg;
-                };
-                ModuleAccountPermission: {
-                    typeUrl: string;
-                    encode(message: _53.ModuleAccountPermission, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _53.ModuleAccountPermission;
-                    fromJSON(object: any): _53.ModuleAccountPermission;
-                    toJSON(message: _53.ModuleAccountPermission): unknown;
-                    fromPartial(object: Partial<_53.ModuleAccountPermission>): _53.ModuleAccountPermission;
-                    fromAmino(object: _53.ModuleAccountPermissionAmino): _53.ModuleAccountPermission;
-                    toAmino(message: _53.ModuleAccountPermission): _53.ModuleAccountPermissionAmino;
-                    fromAminoMsg(object: _53.ModuleAccountPermissionAminoMsg): _53.ModuleAccountPermission;
-                    toAminoMsg(message: _53.ModuleAccountPermission): _53.ModuleAccountPermissionAminoMsg;
-                    fromProtoMsg(message: _53.ModuleAccountPermissionProtoMsg): _53.ModuleAccountPermission;
-                    toProto(message: _53.ModuleAccountPermission): Uint8Array;
-                    toProtoMsg(message: _53.ModuleAccountPermission): _53.ModuleAccountPermissionProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _338.MsgClientImpl;
@@ -844,23 +793,7 @@ export declare namespace cosmos {
     }
     namespace authz {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(_: _58.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _58.Module;
-                    fromJSON(_: any): _58.Module;
-                    toJSON(_: _58.Module): unknown;
-                    fromPartial(_: Partial<_58.Module>): _58.Module;
-                    fromAmino(_: _58.ModuleAmino): _58.Module;
-                    toAmino(_: _58.Module): _58.ModuleAmino;
-                    fromAminoMsg(object: _58.ModuleAminoMsg): _58.Module;
-                    toAminoMsg(message: _58.Module): _58.ModuleAminoMsg;
-                    fromProtoMsg(message: _58.ModuleProtoMsg): _58.Module;
-                    toProto(message: _58.Module): Uint8Array;
-                    toProtoMsg(message: _58.Module): _58.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _339.MsgClientImpl;
@@ -1400,23 +1333,7 @@ export declare namespace cosmos {
     }
     namespace bank {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _66.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _66.Module;
-                    fromJSON(object: any): _66.Module;
-                    toJSON(message: _66.Module): unknown;
-                    fromPartial(object: Partial<_66.Module>): _66.Module;
-                    fromAmino(object: _66.ModuleAmino): _66.Module;
-                    toAmino(message: _66.Module): _66.ModuleAmino;
-                    fromAminoMsg(object: _66.ModuleAminoMsg): _66.Module;
-                    toAminoMsg(message: _66.Module): _66.ModuleAminoMsg;
-                    fromProtoMsg(message: _66.ModuleProtoMsg): _66.Module;
-                    toProto(message: _66.Module): Uint8Array;
-                    toProtoMsg(message: _66.Module): _66.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _340.MsgClientImpl;
@@ -3514,23 +3431,7 @@ export declare namespace cosmos {
     }
     namespace capability {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _84.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _84.Module;
-                    fromJSON(object: any): _84.Module;
-                    toJSON(message: _84.Module): unknown;
-                    fromPartial(object: Partial<_84.Module>): _84.Module;
-                    fromAmino(object: _84.ModuleAmino): _84.Module;
-                    toAmino(message: _84.Module): _84.ModuleAmino;
-                    fromAminoMsg(object: _84.ModuleAminoMsg): _84.Module;
-                    toAminoMsg(message: _84.Module): _84.ModuleAminoMsg;
-                    fromProtoMsg(message: _84.ModuleProtoMsg): _84.Module;
-                    toProto(message: _84.Module): Uint8Array;
-                    toProtoMsg(message: _84.Module): _84.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             GenesisOwners: {
@@ -3612,23 +3513,7 @@ export declare namespace cosmos {
     }
     namespace consensus {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _87.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _87.Module;
-                    fromJSON(object: any): _87.Module;
-                    toJSON(message: _87.Module): unknown;
-                    fromPartial(object: Partial<_87.Module>): _87.Module;
-                    fromAmino(object: _87.ModuleAmino): _87.Module;
-                    toAmino(message: _87.Module): _87.ModuleAmino;
-                    fromAminoMsg(object: _87.ModuleAminoMsg): _87.Module;
-                    toAminoMsg(message: _87.Module): _87.ModuleAminoMsg;
-                    fromProtoMsg(message: _87.ModuleProtoMsg): _87.Module;
-                    toProto(message: _87.Module): Uint8Array;
-                    toProtoMsg(message: _87.Module): _87.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1: {
             MsgClientImpl: typeof _341.MsgClientImpl;
@@ -3742,23 +3627,7 @@ export declare namespace cosmos {
     }
     namespace crisis {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _90.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _90.Module;
-                    fromJSON(object: any): _90.Module;
-                    toJSON(message: _90.Module): unknown;
-                    fromPartial(object: Partial<_90.Module>): _90.Module;
-                    fromAmino(object: _90.ModuleAmino): _90.Module;
-                    toAmino(message: _90.Module): _90.ModuleAmino;
-                    fromAminoMsg(object: _90.ModuleAminoMsg): _90.Module;
-                    toAminoMsg(message: _90.Module): _90.ModuleAminoMsg;
-                    fromProtoMsg(message: _90.ModuleProtoMsg): _90.Module;
-                    toProto(message: _90.Module): Uint8Array;
-                    toProtoMsg(message: _90.Module): _90.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _342.MsgClientImpl;
@@ -4120,23 +3989,7 @@ export declare namespace cosmos {
     }
     namespace distribution {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _99.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _99.Module;
-                    fromJSON(object: any): _99.Module;
-                    toJSON(message: _99.Module): unknown;
-                    fromPartial(object: Partial<_99.Module>): _99.Module;
-                    fromAmino(object: _99.ModuleAmino): _99.Module;
-                    toAmino(message: _99.Module): _99.ModuleAmino;
-                    fromAminoMsg(object: _99.ModuleAminoMsg): _99.Module;
-                    toAminoMsg(message: _99.Module): _99.ModuleAminoMsg;
-                    fromProtoMsg(message: _99.ModuleProtoMsg): _99.Module;
-                    toProto(message: _99.Module): Uint8Array;
-                    toProtoMsg(message: _99.Module): _99.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _343.MsgClientImpl;
@@ -5104,23 +4957,7 @@ export declare namespace cosmos {
     }
     namespace evidence {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(_: _104.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _104.Module;
-                    fromJSON(_: any): _104.Module;
-                    toJSON(_: _104.Module): unknown;
-                    fromPartial(_: Partial<_104.Module>): _104.Module;
-                    fromAmino(_: _104.ModuleAmino): _104.Module;
-                    toAmino(_: _104.Module): _104.ModuleAmino;
-                    fromAminoMsg(object: _104.ModuleAminoMsg): _104.Module;
-                    toAminoMsg(message: _104.Module): _104.ModuleAminoMsg;
-                    fromProtoMsg(message: _104.ModuleProtoMsg): _104.Module;
-                    toProto(message: _104.Module): Uint8Array;
-                    toProtoMsg(message: _104.Module): _104.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _344.MsgClientImpl;
@@ -5295,23 +5132,7 @@ export declare namespace cosmos {
     }
     namespace feegrant {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(_: _109.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _109.Module;
-                    fromJSON(_: any): _109.Module;
-                    toJSON(_: _109.Module): unknown;
-                    fromPartial(_: Partial<_109.Module>): _109.Module;
-                    fromAmino(_: _109.ModuleAmino): _109.Module;
-                    toAmino(_: _109.Module): _109.ModuleAmino;
-                    fromAminoMsg(object: _109.ModuleAminoMsg): _109.Module;
-                    toAminoMsg(message: _109.Module): _109.ModuleAminoMsg;
-                    fromProtoMsg(message: _109.ModuleProtoMsg): _109.Module;
-                    toProto(message: _109.Module): Uint8Array;
-                    toProtoMsg(message: _109.Module): _109.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _345.MsgClientImpl;
@@ -5632,23 +5453,7 @@ export declare namespace cosmos {
     }
     namespace genutil {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(_: _114.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _114.Module;
-                    fromJSON(_: any): _114.Module;
-                    toJSON(_: _114.Module): unknown;
-                    fromPartial(_: Partial<_114.Module>): _114.Module;
-                    fromAmino(_: _114.ModuleAmino): _114.Module;
-                    toAmino(_: _114.Module): _114.ModuleAmino;
-                    fromAminoMsg(object: _114.ModuleAminoMsg): _114.Module;
-                    toAminoMsg(message: _114.Module): _114.ModuleAminoMsg;
-                    fromProtoMsg(message: _114.ModuleProtoMsg): _114.Module;
-                    toProto(message: _114.Module): Uint8Array;
-                    toProtoMsg(message: _114.Module): _114.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             GenesisState: {
@@ -5670,23 +5475,7 @@ export declare namespace cosmos {
     }
     namespace gov {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _116.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _116.Module;
-                    fromJSON(object: any): _116.Module;
-                    toJSON(message: _116.Module): unknown;
-                    fromPartial(object: Partial<_116.Module>): _116.Module;
-                    fromAmino(object: _116.ModuleAmino): _116.Module;
-                    toAmino(message: _116.Module): _116.ModuleAmino;
-                    fromAminoMsg(object: _116.ModuleAminoMsg): _116.Module;
-                    toAminoMsg(message: _116.Module): _116.ModuleAminoMsg;
-                    fromProtoMsg(message: _116.ModuleProtoMsg): _116.Module;
-                    toProto(message: _116.Module): Uint8Array;
-                    toProtoMsg(message: _116.Module): _116.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1: {
             MsgClientImpl: typeof _346.MsgClientImpl;
@@ -7103,23 +6892,7 @@ export declare namespace cosmos {
     }
     namespace group {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _125.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _125.Module;
-                    fromJSON(object: any): _125.Module;
-                    toJSON(message: _125.Module): unknown;
-                    fromPartial(object: Partial<_125.Module>): _125.Module;
-                    fromAmino(object: _125.ModuleAmino): _125.Module;
-                    toAmino(message: _125.Module): _125.ModuleAmino;
-                    fromAminoMsg(object: _125.ModuleAminoMsg): _125.Module;
-                    toAminoMsg(message: _125.Module): _125.ModuleAminoMsg;
-                    fromProtoMsg(message: _125.ModuleProtoMsg): _125.Module;
-                    toProto(message: _125.Module): Uint8Array;
-                    toProtoMsg(message: _125.Module): _125.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1: {
             MsgClientImpl: typeof _348.MsgClientImpl;
@@ -8701,23 +8474,7 @@ export declare namespace cosmos {
     }
     namespace mint {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _131.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _131.Module;
-                    fromJSON(object: any): _131.Module;
-                    toJSON(message: _131.Module): unknown;
-                    fromPartial(object: Partial<_131.Module>): _131.Module;
-                    fromAmino(object: _131.ModuleAmino): _131.Module;
-                    toAmino(message: _131.Module): _131.ModuleAmino;
-                    fromAminoMsg(object: _131.ModuleAminoMsg): _131.Module;
-                    toAminoMsg(message: _131.Module): _131.ModuleAminoMsg;
-                    fromProtoMsg(message: _131.ModuleProtoMsg): _131.Module;
-                    toProto(message: _131.Module): Uint8Array;
-                    toProtoMsg(message: _131.Module): _131.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _349.MsgClientImpl;
@@ -8941,23 +8698,7 @@ export declare namespace cosmos {
     }
     namespace nft {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(_: _137.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _137.Module;
-                    fromJSON(_: any): _137.Module;
-                    toJSON(_: _137.Module): unknown;
-                    fromPartial(_: Partial<_137.Module>): _137.Module;
-                    fromAmino(_: _137.ModuleAmino): _137.Module;
-                    toAmino(_: _137.Module): _137.ModuleAmino;
-                    fromAminoMsg(object: _137.ModuleAminoMsg): _137.Module;
-                    toAminoMsg(message: _137.Module): _137.ModuleAminoMsg;
-                    fromProtoMsg(message: _137.ModuleProtoMsg): _137.Module;
-                    toProto(message: _137.Module): Uint8Array;
-                    toProtoMsg(message: _137.Module): _137.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _350.MsgClientImpl;
@@ -9362,23 +9103,7 @@ export declare namespace cosmos {
     }
     namespace orm {
         namespace module {
-            const v1alpha1: {
-                Module: {
-                    typeUrl: string;
-                    encode(_: _143.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _143.Module;
-                    fromJSON(_: any): _143.Module;
-                    toJSON(_: _143.Module): unknown;
-                    fromPartial(_: Partial<_143.Module>): _143.Module;
-                    fromAmino(_: _143.ModuleAmino): _143.Module;
-                    toAmino(_: _143.Module): _143.ModuleAmino;
-                    fromAminoMsg(object: _143.ModuleAminoMsg): _143.Module;
-                    toAminoMsg(message: _143.Module): _143.ModuleAminoMsg;
-                    fromProtoMsg(message: _143.ModuleProtoMsg): _143.Module;
-                    toProto(message: _143.Module): Uint8Array;
-                    toProtoMsg(message: _143.Module): _143.ModuleProtoMsg;
-                };
-            };
+            const v1alpha1: any;
         }
         namespace query {
             const v1alpha1: {
@@ -9596,23 +9321,7 @@ export declare namespace cosmos {
     }
     namespace params {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(_: _147.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _147.Module;
-                    fromJSON(_: any): _147.Module;
-                    toJSON(_: _147.Module): unknown;
-                    fromPartial(_: Partial<_147.Module>): _147.Module;
-                    fromAmino(_: _147.ModuleAmino): _147.Module;
-                    toAmino(_: _147.Module): _147.ModuleAmino;
-                    fromAminoMsg(object: _147.ModuleAminoMsg): _147.Module;
-                    toAminoMsg(message: _147.Module): _147.ModuleAminoMsg;
-                    fromProtoMsg(message: _147.ModuleProtoMsg): _147.Module;
-                    toProto(message: _147.Module): Uint8Array;
-                    toProtoMsg(message: _147.Module): _147.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             QueryClientImpl: typeof _333.QueryClientImpl;
@@ -9767,23 +9476,7 @@ export declare namespace cosmos {
     }
     namespace slashing {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _152.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _152.Module;
-                    fromJSON(object: any): _152.Module;
-                    toJSON(message: _152.Module): unknown;
-                    fromPartial(object: Partial<_152.Module>): _152.Module;
-                    fromAmino(object: _152.ModuleAmino): _152.Module;
-                    toAmino(message: _152.Module): _152.ModuleAmino;
-                    fromAminoMsg(object: _152.ModuleAminoMsg): _152.Module;
-                    toAminoMsg(message: _152.Module): _152.ModuleAminoMsg;
-                    fromProtoMsg(message: _152.ModuleProtoMsg): _152.Module;
-                    toProto(message: _152.Module): Uint8Array;
-                    toProtoMsg(message: _152.Module): _152.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _351.MsgClientImpl;
@@ -10104,23 +9797,7 @@ export declare namespace cosmos {
     }
     namespace staking {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _157.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _157.Module;
-                    fromJSON(object: any): _157.Module;
-                    toJSON(message: _157.Module): unknown;
-                    fromPartial(object: Partial<_157.Module>): _157.Module;
-                    fromAmino(object: _157.ModuleAmino): _157.Module;
-                    toAmino(message: _157.Module): _157.ModuleAmino;
-                    fromAminoMsg(object: _157.ModuleAminoMsg): _157.Module;
-                    toAminoMsg(message: _157.Module): _157.ModuleAminoMsg;
-                    fromProtoMsg(message: _157.ModuleProtoMsg): _157.Module;
-                    toProto(message: _157.Module): Uint8Array;
-                    toProtoMsg(message: _157.Module): _157.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _352.MsgClientImpl;
@@ -11952,23 +11629,7 @@ export declare namespace cosmos {
     }
     namespace upgrade {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(message: _167.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _167.Module;
-                    fromJSON(object: any): _167.Module;
-                    toJSON(message: _167.Module): unknown;
-                    fromPartial(object: Partial<_167.Module>): _167.Module;
-                    fromAmino(object: _167.ModuleAmino): _167.Module;
-                    toAmino(message: _167.Module): _167.ModuleAmino;
-                    fromAminoMsg(object: _167.ModuleAminoMsg): _167.Module;
-                    toAminoMsg(message: _167.Module): _167.ModuleAminoMsg;
-                    fromProtoMsg(message: _167.ModuleProtoMsg): _167.Module;
-                    toProto(message: _167.Module): Uint8Array;
-                    toProtoMsg(message: _167.Module): _167.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _353.MsgClientImpl;
@@ -12321,23 +11982,7 @@ export declare namespace cosmos {
     }
     namespace vesting {
         namespace module {
-            const v1: {
-                Module: {
-                    typeUrl: string;
-                    encode(_: _171.Module, writer?: import("protobufjs").Writer): import("protobufjs").Writer;
-                    decode(input: Uint8Array | import("protobufjs").Reader, length?: number): _171.Module;
-                    fromJSON(_: any): _171.Module;
-                    toJSON(_: _171.Module): unknown;
-                    fromPartial(_: Partial<_171.Module>): _171.Module;
-                    fromAmino(_: _171.ModuleAmino): _171.Module;
-                    toAmino(_: _171.Module): _171.ModuleAmino;
-                    fromAminoMsg(object: _171.ModuleAminoMsg): _171.Module;
-                    toAminoMsg(message: _171.Module): _171.ModuleAminoMsg;
-                    fromProtoMsg(message: _171.ModuleProtoMsg): _171.Module;
-                    toProto(message: _171.Module): Uint8Array;
-                    toProtoMsg(message: _171.Module): _171.ModuleProtoMsg;
-                };
-            };
+            const v1: any;
         }
         const v1beta1: {
             MsgClientImpl: typeof _354.MsgClientImpl;

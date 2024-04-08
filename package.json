@@ -1,8 +1,8 @@
 {
   "name": "@aura-nw/aurajs",
-  "version": "aurad-v0.7.2",
+  "version": "0.2.0",
   "description": "Aura javascript library, generate from telescope",
-  "author": "ducnv1911 <ducnv1911@gmail.com>",
+  "author": "QuangVN <quangvn@aura.network>",
   "homepage": "https://github.com/aura-nw/aurajs#readme",
   "license": "SEE LICENSE IN LICENSE",
   "main": "main/index.js",
